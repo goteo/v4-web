@@ -436,9 +436,9 @@
           "taxCalculator": "Tax calculator"
         },
         "aboutGoteo": {
-          "title": "About Goteo",
+          "title": "Sobre {{ appName }}",
           "whoWeAre": "Who are we?",
-          "goteoBenefits": "Benefits of Goteo",
+          "goteoBenefits": "Ventajas de {{ appName }}",
           "foundationImpact": "Foundation impact",
           "platoniqFoundation": "Platoniq Foundation"
         },
@@ -506,8 +506,8 @@
     "_": "Page-specific content (/home, /search, /project/[id], etc.)",
     "register": {
       "title": "Create your account",
-      "description": "Sign up for Goteo to support projects and create your own.",
-      "existUserInfo": "If you are already a Goteo user, log in with your account.",
+      "description": "Regístrate en {{ appName }} para apoyar proyectos y crear los tuyos.",
+      "existUserInfo": "Si ya eres usuario de {{ appName }}, inicia sesión con tu cuenta.",
       "submit": "Create account",
       "organization": {
         "taxIdHelper": "Company tax ID"
@@ -608,7 +608,7 @@
           "formGoal": {
             "title": "If the campaign does not reach its goal",
             "options": {
-              "1": "Add it to my Goteo wallet so I can allocate it to other projects.",
+              "1": "Ingresar en mi monedero de {{ appName }} para poder destinarlo a otros proyectos.",
               "2": "Return it to my payment method"
             }
           },
@@ -652,7 +652,7 @@
         "registerBtnLabel": "Sign up",
         "forgotPassword": "Forgot your password?",
         "welcome": {
-          "title": "Welcome to the new Goteo.",
+          "title": "Bienvenid@ al nuevo {{ appName }}.",
           "subtitle": "We are starting a new stage and we want to share it with you from the beginning. The platform will grow little by little: we will activate sections and features as they are ready and validated with our community. For now, you can log in with your same email and password and explore the project archive. Thank you for joining us on this journey."
         },
         "formDescription": "If you are already a user, please log in.",
@@ -727,7 +727,7 @@
         "description": "We need to know who you are before you pay.",
         "registerOr": "Register or",
         "loginBtnLabel": "Log in with your account",
-        "existUserInfo": "If you are already a Goteo user, sign in. You will be able to use your wallet to make these donations.",
+        "existUserInfo": "Si ya eres usuario de {{ appName }} identifícate. Podrás hacer uso de tu monedero para realizar estas donaciones.",
         "otherAccessMethods": "or sign in with"
       }
     },
@@ -763,7 +763,7 @@
       },
       "matchfunding": {
         "title": "Matchfunding",
-        "description": "You'll only see the match effect on Goteo. Since 2013, we have been looking for organizations that want to multiply the impact of crowdfunding. For every euro a person contributes to a Goteo campaign, a partner institution (foundation, public administration, company…) contributes the same amount, or even more.",
+        "description": "El efecto match sólo lo verás en {{ appName }}. Desde el 2013 buscamos organizaciones que quieran multiplicar el impacto del crowdfunding. Por cada euro que una persona aporta a una campaña de {{ appName }}, una institución colaboradora (fundación, administración pública, empresa…) aporta la misma cantidad, o incluso más.",
         "actions": {
           "learnMore": "I want to learn more",
           "viewCalls": "View active calls"
@@ -848,7 +848,7 @@
       }
     },
     "index": {
-      "title": "Goteo"
+      "title": "{{ appName }}"
     },
     "project": {
       "edit": {
@@ -1106,7 +1106,7 @@
           "teamDescriptionHelper": "Tell us what the promoting entity does, what type of activities it carries out day to day, and what its goals are.",
           "teamDescriptionPlaceholder": "Briefly describe the promoter's activity",
           "privateContacts": "Private contact details",
-          "privateContactsHelper": "Complete at least one contact detail. The information will not be public; it may only be used by Goteo to communicate about uses related to the project you are preparing.",
+          "privateContactsHelper": "Completa al menos un dato de contacto. La información no será pública, solo lo podrá usar {{ appName }} para comunicarse sobre usos relacionados con el proyecto que estás preparando.",
           "email": "Email",
           "phone": "Phone",
           "addContact": "Add contact",
@@ -1333,20 +1333,20 @@
       }
     },
     "about": {
-      "title": "About Goteo",
+      "title": "Sobre {{ appName }}",
       "hero": {
         "title": "Discover our way of doing crowdfunding",
-        "description": "At Goteo, we believe crowdfunding is more than money: it is trust, community, and social commitment. Our crowdfunding model is based on promoting projects that generate positive impact and closely supporting the people and organizations that make them possible.",
+        "description": "En {{ appName }} creemos que la financiación colectiva es más que dinero: es confianza, comunidad y compromiso social. Nuestro modelo de crowdfunding se basa en el impulso de proyectos que generan impacto positivo y en el acompañamiento cercano a las personas y organizaciones que los hacen posibles.",
         "cta": "Promote your project"
       },
       "whatIs": {
         "title": "What crowdfunding is",
         "subtitle": "Real social impact.",
-        "description": "Crowdfunding is a form of financing that brings together many people who believe in an idea and decide to support it with small (or large) contributions. At Goteo, we understand it as a space where the goal is not only to raise funds, but also to create support networks, visibility, and learning."
+        "description": "El crowdfunding es una forma de financiación que une a muchas personas que creen en una idea y deciden apoyarla con pequeñas (o grandes) aportaciones. En {{ appName }} lo entendemos como un espacio donde no solo se busca recaudar fondos, sino también crear redes de apoyo, visibilidad y aprendizaje."
       },
       "advisory": {
         "title": "Advice and support from our team",
-        "description": "At Goteo, you are not alone. Our team supports you step by step, from defining your project to managing the campaign. We offer free advice to help you prepare your project. If you need more help, you can request premium personalized advice, with support materials and a proven methodology to increase your chances of success."
+        "description": "En {{ appName }} no estás sola. Nuestro equipo te acompaña paso a paso, desde la definición de tu proyecto hasta la gestión de la campaña. Ofrecemos asesoría gratuita que te ayudará a preparar tu proyecto. Si necesitas más ayuda puedes solicitar una asesoría personalizada premium, con materiales de apoyo y una metodología probada para aumentar tus posibilidades de éxito."
       },
       "phases": {
         "title": "Understand the phases and mechanics",
@@ -1374,7 +1374,7 @@
         "description": "We regularly organize workshops, webinars, and meetups where we share lessons learned, trends, and real crowdfunding experiences. They are spaces to learn, get inspired, and connect with other people who, like you, want to turn ideas into realities. Subscribe to receive updated information through our newsletter."
       },
       "advantages": {
-        "title": "Benefits of Goteo",
+        "title": "Ventajas de {{ appName }}",
         "items": {
           "taxDeductions": {
             "title": "Tax deductions",
@@ -1394,15 +1394,15 @@
           },
           "loyalCommunity": {
             "title": "Loyal community",
-            "description": "We have a base of recurring donors who trust Goteo and return to support campaigns because they value social and cultural impact. This gives projects more opportunities to reach their goals."
+            "description": "Contamos con una base de donantes recurrentes que confían en {{ appName }} y vuelven a apoyar campañas porque valoran el impacto social y cultural. Esto da a los proyectos más oportunidades de alcanzar sus metas."
           },
           "matchfunding": {
             "title": "Institutional co-funding (matchfunding)",
-            "description": "Through partnerships with institutions, we multiply citizen contributions with public or private funds. This hybrid model is unique to Goteo and does not exist on most platforms."
+            "description": "A través de alianzas con instituciones, multiplicamos las aportaciones ciudadanas con fondos públicos o privados. Este modelo híbrido es único en {{ appName }} y no existe en la mayoría de plataformas."
           },
           "socialImpact": {
             "title": "Focus on transformative social impact",
-            "description": "Not all projects are accepted. At Goteo, we prioritize those aligned with the Social Economy and democratic values, whether in the form of open knowledge, community improvements, or environmental and social impact."
+            "description": "No todos los proyectos son aceptados. En {{ appName }} priorizamos aquellos alineados con la Economía Social y los valores democráticos, ya sea en forma de conocimiento abierto, mejoras comunitarias o impacto ambiental y social."
           },
           "transparency": {
             "title": "Transparency and trust",
@@ -1571,7 +1571,7 @@
     "admin": {
       "newsletter": {
         "title": "Newsletter",
-        "description": "Get the latest news, in-depth analysis and exclusive Goteo resources in your inbox. Find out all about crowdfunding, social innovation and technology.",
+        "description": "Recibe en tu buzón las últimas noticias, análisis detallados y recursos exclusivos de {{ appName }}. Entérate de todo sobre crowdfunding, innovación social y tecnología.",
         "tabs": {
           "send": "Send newsletter",
           "templates": "Templates",
@@ -1877,7 +1877,7 @@
             "mediaHint": "Upload a PNG, JPG, or WebP image, preferably with a transparent background.",
             "mediaAdd": "Add the logo",
             "altTextLabel": "Alt text",
-            "altTextPlaceholder": "Describe the logo, for example \"Goteo\""
+            "altTextPlaceholder": "Describe el logo, por ejemplo «{{ appName }}»"
           },
           "history": {
             "title": "Logo history",
@@ -2562,7 +2562,7 @@
       }
     },
     "static": {
-      "title": "Goteo"
+      "title": "{{ appName }}"
     },
     "profile": {
       "share": "Share",
@@ -2591,7 +2591,7 @@
           "description": "Keep donating to level up"
         }
       },
-      "title": "Goteo",
+      "title": "{{ appName }}",
       "notFound": "User not found"
     },
     "login": {
@@ -2878,7 +2878,7 @@
     },
     "blog": {
       "title": "Blog",
-      "description": "News, stories, and resources about crowdfunding, matchfunding, and Goteo campaigns.",
+      "description": "Noticias, historias y recursos sobre crowdfunding, matchfunding y las campañas de {{ appName }}.",
       "all": "All",
       "empty": "There are no published posts yet",
       "by": "By: {{ author }}",
