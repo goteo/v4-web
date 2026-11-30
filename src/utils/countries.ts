@@ -13,3 +13,14 @@ export function getCountries(lang: Intl.LocalesArgument): { code: string; name: 
         .map((code) => ({ code, name: names.of(code) ?? code }))
         .sort((a, b) => a.name.localeCompare(b.name, lang));
 }
+
+export function getCountryFlag(code: string): string {
+    if (!/^[A-Za-z]{2}$/.test(code)) return "";
+
+    return String.fromCodePoint(
+        ...code
+            .toUpperCase()
+            .split("")
+            .map((letter) => letter.charCodeAt(0) + 127397),
+    );
+}
