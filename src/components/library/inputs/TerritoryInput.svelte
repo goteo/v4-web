@@ -8,8 +8,8 @@
     } from "../../../utils/searchers";
 
     import type { Territory } from "../../../openapi/client";
-    import type { SearchResultItem } from "../../../utils/resourceSearch";
     import type { NominatimResult } from "../../../services/nominatim";
+    import type { SearchResultItem } from "../../../utils/resourceSearch";
     import type { ClassNameValue } from "tailwind-merge";
 
     interface Props {
