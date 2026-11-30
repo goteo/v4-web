@@ -2641,6 +2641,9 @@
         "profile": {
           "uploadImage": "Sube nueva imagen",
           "avatarAlt": "Imagen de perfil",
+          "uploadBanner": "Sube imagen de banner",
+          "bannerAlt": "Imagen de banner",
+          "bannerHint": "Banner recomendado 1440 × 400 px (18:5), mínimo 1080 × 300 px",
           "type": {
             "individual": "Persona física",
             "organization": "Persona jurídica"

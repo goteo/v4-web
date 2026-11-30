@@ -15,6 +15,8 @@
 
     interface Props {
         avatar?: string;
+        banner?: string;
+        onUpload: (field: "avatar" | "banner", url: string) => void;
         description?: string;
         displayName: string;
         type: NonNullable<User["type"]>;
@@ -22,7 +24,9 @@
     }
 
     let {
-        avatar = $bindable(),
+        avatar,
+        banner,
+        onUpload,
         description = $bindable(),
         displayName,
         type,
@@ -31,7 +35,7 @@
 </script>
 
 <div class="flex flex-col items-stretch gap-6 lg:flex-row">
-    <ProfileImageCard bind:avatar {displayName} {type} {disabled} />
+    <ProfileImageCard {avatar} {banner} {onUpload} {displayName} {type} {disabled} />
 
     <Card class="flex-1 items-start gap-6 p-8">
         <div class="flex flex-col gap-2">
