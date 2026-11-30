@@ -365,6 +365,7 @@
                     </p>
                     <FileUpload
                         bind:files={bankCertificateFiles}
+                        multiple={false}
                         accept={["application/pdf", "image/jpeg", "image/png"]}
                         maxSizeMB={10}
                         ariaLabel={$t(

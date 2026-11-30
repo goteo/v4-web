@@ -29,6 +29,7 @@
 
     import type { MoneyInput, ProjectReward } from "../../../openapi/client";
     import type { ProjectDraftStore } from "../../../stores/drafts/draftsStore";
+    import type { UploadedObject } from "../../../utils/media/objectStorage.types";
 
     let {
         open = $bindable(false),
@@ -82,6 +83,9 @@
      */
     let data = $state<RewardForm>(initialData());
 
+    /** The cover as FileUpload lists it; `data.cover` is read from it on submit. */
+    let coverFiles = $state<UploadedObject[]>([]);
+
     let validation: Partial<Record<keyof typeof data, string>> = $state({});
 
     /** The translatable fields of the Reward. `data` holds the ones shared by every language. */
@@ -124,6 +128,18 @@
         const locales = reward?.locales ?? [];
 
         data = initialData();
+        // Only the URL is stored, so rebuild what FileUpload needs to list the current cover
+        coverFiles = data.cover
+            ? [
+                  {
+                      id: data.cover,
+                      url: data.cover,
+                      type: "image/*",
+                      size: 0,
+                      name: data.cover.split("/").pop() ?? "",
+                  },
+              ]
+            : [];
         validation = {};
         errorMessage = "";
         createdId = undefined;
@@ -213,6 +229,7 @@
 
         validation = {};
         errorMessage = "";
+        data.cover = coverFiles[0]?.url;
 
         // The project's languages are preloaded, not mandatory: blank ones stay untranslated.
         const filled = languages.filter((code) =>
@@ -366,7 +383,8 @@
             />
             <div class="flex flex-col gap-6">
                 <FileUpload
-                    onUpload={(file) => (data.cover = file.url)}
+                    bind:files={coverFiles}
+                    multiple={false}
                     labelText={$t("pages.project.edit.rewards.modal.form.coverLabel")}
                     placeholder={$t("pages.project.edit.rewards.modal.form.coverPlaceholder")}
                     helperText={$t("pages.project.edit.rewards.modal.form.coverHelper")}
