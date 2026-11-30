@@ -83,6 +83,7 @@
 
 <ImageUploadModal
     bind:open={openUpload}
+    multiple={false}
     accept={["image/png", "image/jpeg", "image/webp"]}
     recommendedSize="400x400px"
     onConfirm={([file]) => file && onUpload("avatar", file.url)}
@@ -90,6 +91,7 @@
 
 <ImageUploadModal
     bind:open={openBannerUpload}
+    multiple={false}
     accept={["image/png", "image/jpeg", "image/webp"]}
     recommendedSize="1440 × 400 px (18:5)"
     onConfirm={([file]) => file && onUpload("banner", file.url)}
