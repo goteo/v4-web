@@ -353,6 +353,9 @@
         "title": "Vols eliminar totes les traduccions?",
         "description": "Només es conservarà el text en {{language}}. Les altres traduccions s’eliminaran en desar."
       }
+    },
+    "language": {
+      "defaultRequiredHelp": "Els textos en {{ language }} són obligatoris; si un idioma queda buit es mostra el text en {{ language }}."
     }
   },
   "common": {
@@ -409,6 +412,8 @@
       "search": "Cercar",
       "createProject": "Crea el teu projecte",
       "goToProfile": "Anar al perfil",
+      "activity": "Activitat",
+      "goToSettings": "Anar a la configuració",
       "menu": "Menú",
       "admin": "Administració"
     },
@@ -431,9 +436,9 @@
           "taxCalculator": "Calculadora fiscal"
         },
         "aboutGoteo": {
-          "title": "Sobre Goteo",
+          "title": "Quant a {{ appName }}",
           "whoWeAre": "Qui som?",
-          "goteoBenefits": "Avantatges de Goteo",
+          "goteoBenefits": "Avantatges de {{ appName }}",
           "foundationImpact": "Impacte de la fundació",
           "platoniqFoundation": "Fundació Platoniq"
         },
@@ -501,8 +506,8 @@
     "_": "Contingut especifíc de la pàgina (/home, /search, /project/[id], etc.)",
     "register": {
       "title": "Crea el teu compte",
-      "description": "Registra't a Goteo per donar suport a projectes i crear els teus.",
-      "existUserInfo": "Si ja ets usuari de Goteo, inicia sessió amb el teu compte.",
+      "description": "Registra't a {{ appName }} per donar suport a projectes i crear els teus.",
+      "existUserInfo": "Si ja ets usuari de {{ appName }}, inicia sessió amb el teu compte.",
       "submit": "Crea un compte",
       "organization": {
         "taxIdHelper": "CIF de l'empresa"
@@ -603,7 +608,7 @@
           "formGoal": {
             "title": "Si la campanya no assoleix el seu objectiu",
             "options": {
-              "1": "Ingressar-ho al meu moneder de Goteo per poder destinar-ho a altres projectes.",
+              "1": "Ingressar-ho al meu moneder de {{ appName }} per poder destinar-ho a altres projectes.",
               "2": "Retornar-ho al meu mitjà de pagament"
             }
           },
@@ -647,7 +652,7 @@
         "registerBtnLabel": "Registra't",
         "forgotPassword": "Has oblidat la teva contrasenya?",
         "welcome": {
-          "title": "Benvingut/da al nou Goteo.",
+          "title": "Benvingut/da al nou {{ appName }}.",
           "subtitle": "Estem estrenant una nova etapa i volem compartir-la amb tu des del començament. La plataforma creixerà a poc a poc: activarem seccions i funcionalitats a mesura que estiguin llestes i validades amb la nostra comunitat. De moment pots accedir amb el mateix correu i contrasenya i explorar l'arxiu de projectes. Gràcies per acompanyar-nos en aquest camí."
         },
         "formDescription": "Si ja ets usuari, identifica't.",
@@ -722,7 +727,7 @@
         "description": "Necessitem saber qui ets abans de pagar.",
         "registerOr": "Registra't o",
         "loginBtnLabel": "Entra amb el teu compte",
-        "existUserInfo": "Si ja ets usuari de Goteo, identifica't. Podràs fer servir el teu moneder per realitzar aquestes donacions.",
+        "existUserInfo": "Si ja ets usuari de {{ appName }}, identifica't. Podràs fer ús del teu moneder per fer aquestes donacions.",
         "otherAccessMethods": "o accedeix amb"
       }
     },
@@ -743,9 +748,14 @@
         "minimum": "Mínim",
         "optimum": "Òptim",
         "daysRemaining": "Queden {{days}} dies",
-        "finished": "Finalitzada",
         "matchfunding": "Matchfunding",
-        "minimumExceeded": "Mínim superat!",
+        "status": {
+          "toMinimum": "A pel mínim!",
+          "toOptimum": "A per l'òptim!",
+          "funded": "Finançat",
+          "archived": "Arxivat",
+          "upcoming": "Properament"
+        },
         "userDonations": "Les teves donacions:"
       },
       "blog": {
@@ -753,7 +763,7 @@
       },
       "matchfunding": {
         "title": "Matchfunding",
-        "description": "L'efecte match només el veuràs a Goteo. Des del 2013 busquem organitzacions que vulguin multiplicar l'impacte del crowdfunding. Per cada euro que una persona aporta a una campanya de Goteo, una institució col·laboradora (fundació, administració pública, empresa…) aporta la mateixa quantitat, o fins i tot més.",
+        "description": "L'efecte match només el veuràs a {{ appName }}. Des del 2013 busquem organitzacions que vulguin multiplicar l'impacte del crowdfunding. Per cada euro que una persona aporta a una campanya de {{ appName }}, una institució col·laboradora (fundació, administració pública, empresa…) aporta la mateixa quantitat, o fins i tot més.",
         "actions": {
           "learnMore": "Vull saber-ne més",
           "viewCalls": "Veure convocatòries actives"
@@ -838,7 +848,7 @@
       }
     },
     "index": {
-      "title": "Goteo"
+      "title": "{{ appName }}"
     },
     "project": {
       "edit": {
@@ -963,6 +973,8 @@
           "modal": {
             "title": "Afegeix recompenses",
             "description": "Descriu la recompensa que ofereixes",
+            "loadError": "No s'han pogut carregar les traduccions d'aquesta recompensa. Tanca i torna-ho a intentar.",
+            "saveError": "No s'ha pogut desar la recompensa. Torna-ho a intentar.",
             "unitsExisting": "Nombre d'unitats existents",
             "form": {
               "titleLabel": "Títol de la recompensa",
@@ -1094,7 +1106,7 @@
           "teamDescriptionHelper": "Explica'ns a què es dedica l'entitat impulsora, quin tipus d'activitats duu a terme en el dia a dia i quins són els seus objectius.",
           "teamDescriptionPlaceholder": "Descriu breument l'activitat de l'impulsor",
           "privateContacts": "Dades de contacte privades",
-          "privateContactsHelper": "Completa almenys una dada de contacte. La informació no serà pública, només la podrà fer servir Goteo per comunicar-se sobre usos relacionats amb el projecte que estàs preparant.",
+          "privateContactsHelper": "Completa almenys una dada de contacte. La informació no serà pública; només la podrà utilitzar {{ appName }} per comunicar-se sobre usos relacionats amb el projecte que estàs preparant.",
           "email": "Correu",
           "phone": "Telèfon",
           "addContact": "Afegir contacte",
@@ -1321,20 +1333,20 @@
       }
     },
     "about": {
-      "title": "Sobre Goteo",
+      "title": "Quant a {{ appName }}",
       "hero": {
         "title": "Coneix la nostra manera de fer crowdfunding",
-        "description": "A Goteo creiem que el finançament col·lectiu és més que diners: és confiança, comunitat i compromís social. El nostre model de crowdfunding es basa en l'impuls de projectes que generen impacte positiu i en l'acompanyament proper a les persones i organitzacions que els fan possibles.",
+        "description": "A {{ appName }} creiem que el finançament col·lectiu és més que diners: és confiança, comunitat i compromís social. El nostre model de crowdfunding es basa en l'impuls de projectes que generen impacte positiu i en l'acompanyament proper a les persones i organitzacions que els fan possibles.",
         "cta": "Impulsa el teu projecte"
       },
       "whatIs": {
         "title": "Què és el crowdfunding",
         "subtitle": "Un impacte social de veritat.",
-        "description": "El crowdfunding és una forma de finançament que uneix moltes persones que creuen en una idea i decideixen donar-hi suport amb petites (o grans) aportacions. A Goteo l'entenem com un espai on no només es busca recaptar fons, sinó també crear xarxes de suport, visibilitat i aprenentatge."
+        "description": "El crowdfunding és una forma de finançament que uneix moltes persones que creuen en una idea i decideixen donar-hi suport amb petites (o grans) aportacions. A {{ appName }} l'entenem com un espai on no només es busca recaptar fons, sinó també crear xarxes de suport, visibilitat i aprenentatge."
       },
       "advisory": {
         "title": "Assessorament i acompanyament del nostre equip",
-        "description": "A Goteo no estàs sola. El nostre equip t'acompanya pas a pas, des de la definició del teu projecte fins a la gestió de la campanya. Oferim assessorament gratuït que t'ajudarà a preparar el teu projecte. Si necessites més ajuda, pots sol·licitar un assessorament personalitzat premium, amb materials de suport i una metodologia provada per augmentar les teves possibilitats d'èxit."
+        "description": "A {{ appName }} no estàs sola. El nostre equip t'acompanya pas a pas, des de la definició del teu projecte fins a la gestió de la campanya. Oferim assessorament gratuït que t'ajudarà a preparar el teu projecte. Si necessites més ajuda, pots sol·licitar un assessorament personalitzat prèmium, amb materials de suport i una metodologia provada per augmentar les teves possibilitats d'èxit."
       },
       "phases": {
         "title": "Entén les fases i la mecànica",
@@ -1362,7 +1374,7 @@
         "description": "Periòdicament organitzem tallers, webinars i trobades on compartim aprenentatges, tendències i experiències reals de crowdfunding. Són espais per formar-te, inspirar-te i connectar amb altres persones que, com tu, volen transformar idees en realitats. Subscriu-te per rebre informació actualitzada des del nostre butlletí."
       },
       "advantages": {
-        "title": "Avantatges de Goteo",
+        "title": "Avantatges de {{ appName }}",
         "items": {
           "taxDeductions": {
             "title": "Desgravacions fiscals",
@@ -1382,15 +1394,15 @@
           },
           "loyalCommunity": {
             "title": "Comunitat fidelitzada",
-            "description": "Comptem amb una base de donants recurrents que confien en Goteo i tornen a donar suport a campanyes perquè valoren l'impacte social i cultural. Això dona als projectes més oportunitats d'assolir les seves metes."
+            "description": "Comptem amb una base de donants recurrents que confien en {{ appName }} i tornen a donar suport a campanyes perquè valoren l'impacte social i cultural. Això dona als projectes més oportunitats d'assolir les seves metes."
           },
           "matchfunding": {
             "title": "Cofinançament institucional (matchfunding)",
-            "description": "A través d'aliances amb institucions, multipliquem les aportacions ciutadanes amb fons públics o privats. Aquest model híbrid és únic a Goteo i no existeix a la majoria de plataformes."
+            "description": "A través d'aliances amb institucions, multipliquem les aportacions ciutadanes amb fons públics o privats. Aquest model híbrid és únic a {{ appName }} i no existeix a la majoria de plataformes."
           },
           "socialImpact": {
             "title": "Focus en impacte social transformador",
-            "description": "No tots els projectes són acceptats. A Goteo prioritzem aquells alineats amb l'Economia Social i els valors democràtics, ja sigui en forma de coneixement obert, millores comunitàries o impacte ambiental i social."
+            "description": "No tots els projectes són acceptats. A {{ appName }} prioritzem aquells alineats amb l'Economia Social i els valors democràtics, ja sigui en forma de coneixement obert, millores comunitàries o impacte ambiental i social."
           },
           "transparency": {
             "title": "Transparència i confiança",
@@ -1559,7 +1571,7 @@
     "admin": {
       "newsletter": {
         "title": "Butlletí",
-        "description": "Rep a la teva bústia les últimes notícies, anàlisis detallades i recursos exclusius de Goteo. Assabenta't de tot sobre micromecenatge, innovació social i tecnologia.",
+        "description": "Rep a la teva bústia les últimes notícies, anàlisis detallades i recursos exclusius de {{ appName }}. Assabenta't de tot sobre crowdfunding, innovació social i tecnologia.",
         "tabs": {
           "send": "Enviar butlletí",
           "templates": "Plantilles",
@@ -1865,7 +1877,7 @@
             "mediaHint": "Puja una imatge PNG, JPG o WebP, preferiblement amb fons transparent.",
             "mediaAdd": "Afegeix el logotip",
             "altTextLabel": "Text alternatiu",
-            "altTextPlaceholder": "Descriu el logotip, per exemple «Goteo»"
+            "altTextPlaceholder": "Descriu el logotip, per exemple «{{ appName }}»"
           },
           "history": {
             "title": "Historial de logotips",
@@ -1889,7 +1901,6 @@
         },
         "footer": {
           "title": "Peu de pàgina",
-          "languageHelp": "Els textos en {{ language }} són obligatoris; si un idioma queda buit es mostra el text en {{ language }}.",
           "saved": "Peu de pàgina desat",
           "sections": {
             "preview": "Vista prèvia",
@@ -2364,7 +2375,8 @@
         "description": "Administra la comunicació de la plataforma",
         "tabs": {
           "blog": "Blog",
-          "newsletter": "Butlletí"
+          "newsletter": "Butlletí",
+          "faqs": "PMF"
         },
         "banners": {
           "title": "Anuncis",
@@ -2449,6 +2461,8 @@
             "videoSection": "Afegeix un vídeo (Youtube, Vimeo)",
             "videoPlaceholder": "Afegeix l'enllaç del vídeo",
             "sectionSection": "Secció",
+            "categoriesSection": "Categories relacionades",
+            "themesSection": "Temes relacionats",
             "sections": {
               "news": "Novetats",
               "stories": "Històries",
@@ -2457,6 +2471,27 @@
             },
             "saveAndExit": "Desa i surt",
             "publish": "Publica l'entrada"
+          }
+        },
+        "faqs": {
+          "title": "Preguntes freqüents",
+          "description": "Aquí pots crear, ordenar i traduir les preguntes freqüents de la plataforma",
+          "editHelp": "Escriu directament a cada pregunta i desplega-la per editar-ne la resposta. Així es veuran en l'idioma seleccionat.",
+          "empty": "Encara no hi ha preguntes freqüents",
+          "add": "Afegir pregunta",
+          "saved": "Preguntes freqüents desades",
+          "lastUpdated": "Última actualització: {{ date }}",
+          "unsaved": "Sense desar",
+          "fields": {
+            "question": "Pregunta",
+            "questionPlaceholder": "Escriu la pregunta",
+            "answer": "Resposta",
+            "answerPlaceholder": "Escriu la resposta"
+          },
+          "errors": {
+            "forbidden": "No tens permís per editar les preguntes freqüents.",
+            "missingText": "Falta la pregunta o la resposta d'alguna PMF en l'idioma principal.",
+            "incompleteTranslation": "Alguna PMF té la pregunta traduïda però no la resposta, o a l'inrevés."
           }
         }
       },
@@ -2527,10 +2562,11 @@
       }
     },
     "static": {
-      "title": "Goteo"
+      "title": "{{ appName }}"
     },
     "profile": {
       "share": "Comparteix",
+      "edit": "Editar el perfil",
       "shareModal": {
         "title": "Comparteix aquest perfil"
       },
@@ -2555,7 +2591,7 @@
           "description": "Segueix donant per pujar de nivell"
         }
       },
-      "title": "Goteo",
+      "title": "{{ appName }}",
       "notFound": "Usuari no trobat"
     },
     "login": {
@@ -2580,14 +2616,14 @@
         "activity": "Activitat",
         "wallet": "Moneder",
         "inbox": "Bústia",
-        "profile": "Perfil"
+        "profile": "Configuració"
       },
       "manage": {
-        "title": "Perfil d'impulsor",
-        "subtitle": "Presenta projectes o finança iniciatives. Completa el teu perfil amb una bona presentació, enllaços rellevants i una foto que t'identifiqui.",
+        "title": "Perfil públic",
+        "subtitle": "Així et veurà la comunitat de Goteo. Afegeix una foto que t'identifiqui, una bona presentació i els teus enllaços perquè qui visiti el teu perfil sàpiga qui ets i què impulses.",
         "sidebar": {
           "publicProfile": "Perfil públic",
-          "personalProfile": "Perfil personal",
+          "personalProfile": "Dades personals",
           "addresses": "Adreces"
         },
         "addresses": {
@@ -2606,8 +2642,8 @@
           "uploadImage": "Puja una imatge nova",
           "avatarAlt": "Imatge de perfil",
           "type": {
-            "individual": "Perfil impulsor · Persona física",
-            "organization": "Perfil impulsor · Persona jurídica"
+            "individual": "Persona física",
+            "organization": "Persona jurídica"
           }
         },
         "bio": {
@@ -2616,8 +2652,8 @@
           "placeholder": "Escriu una breu presentació"
         },
         "info": {
-          "title": "Informació de l'impulsor",
-          "subtitle": "Explica'ns alguna cosa sobre tu",
+          "title": "Informació bàsica",
+          "subtitle": "La teva identificació, ubicació i dades fiscals",
           "handle": "Nom d'usuari",
           "firstName": "Nom",
           "lastName": "Cognoms",
@@ -2686,8 +2722,8 @@
           "subtitle": "Indica el tipus de projectes que poden connectar amb els teus interessos per cofinançar-los i/o aportar-hi altres recursos, coneixements o habilitats. Aquestes categories són transversals, en pots seleccionar més d'una."
         },
         "personal": {
-          "title": "Perfil personal",
-          "subtitle": "Aquestes dades no es mostren al teu perfil públic. Només tu i el nostre equip les podeu veure, i les fem servir per gestionar els teus impostos, factures i certificats.",
+          "title": "Dades personals",
+          "subtitle": "El teu nom d'usuari, nom, cognoms i territori són públics. La resta només la fem servir per als teus impostos, factures i certificats.",
           "info": {
             "title": "Informació personal",
             "subtitle": "Tal com apareixen a la teva documentació.",
@@ -2717,7 +2753,7 @@
         },
         "preferences": {
           "title": "Preferències",
-          "subtitle": "Gestiona les teves preferències de perfil perquè tot flueixi al teu gust",
+          "subtitle": "Gestiona les teves preferències perquè tot flueixi al teu gust",
           "nav": {
             "preferences": "Preferències"
           },
@@ -2842,7 +2878,7 @@
     },
     "blog": {
       "title": "Blog",
-      "description": "Notícies, històries i recursos sobre crowdfunding, matchfunding i les campanyes de Goteo.",
+      "description": "Notícies, històries i recursos sobre crowdfunding, matchfunding i les campanyes de {{ appName }}.",
       "all": "Totes",
       "empty": "Encara no hi ha entrades publicades",
       "by": "Per: {{ author }}",
@@ -2852,6 +2888,11 @@
           "description": "Pots copiar l'enllaç per enviar-lo i també compartir-lo a Facebook o X."
         }
       }
+    },
+    "faqs": {
+      "title": "Preguntes freqüents",
+      "description": "Troba respostes a les teves preguntes sobre Goteo, el micromecenatge, el matchfunding i com impulsar projectes amb impacte social i cultural.",
+      "empty": "Encara no hi ha preguntes freqüents publicades."
     }
   }
 }
