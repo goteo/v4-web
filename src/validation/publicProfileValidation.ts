@@ -5,6 +5,7 @@ import { SOCIAL_NETWORKS, toSocialLinkUrl } from "../utils/socialLinks";
 export const zProfileForm = z
     .object({
         avatar: z.url().optional(),
+        banner: z.url().optional(),
         description: z.string(),
         links: z.object({
             instagram: z.string(),

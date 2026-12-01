@@ -42,6 +42,7 @@ export const updatePublicProfile = defineAction({
         const userPatch = Object.fromEntries(
             Object.entries({
                 avatar: input.avatar,
+                banner: input.banner,
                 description: input.description.trim(),
                 links,
             }).filter(([key]) => changed.has(key)),

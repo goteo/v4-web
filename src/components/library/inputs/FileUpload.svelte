@@ -117,7 +117,9 @@
                 type: file.type,
             };
 
-            files = [...files, uploaded];
+            // A single-file upload replaces the previous one. It stays in the bucket: keys are
+            // content hashes, so the same image may be in use elsewhere (e.g. the saved avatar)
+            files = multiple ? [...files, uploaded] : [uploaded];
             error = undefined;
             onUpload?.(uploaded);
         } catch (err) {
@@ -229,9 +231,14 @@
             onchange={onInputChange}
         />
 
+        <!-- A single file, once picked, takes the drop zone's place: drop another or remove it to replace it -->
         <label
             for={inputId}
-            class={twMerge("flex h-32 cursor-pointer flex-col justify-center gap-2", dropzoneClass)}
+            class={twMerge(
+                "flex h-32 cursor-pointer flex-col justify-center gap-2",
+                dropzoneClass,
+                !multiple && (files.length > 0 || hasUploading) && "hidden",
+            )}
         >
             <UploadFileIcon class={twJoin("size-10 self-center", error && "text-tertiary")} />
             <!-- Text comes from i18n only, so inline markup (e.g. <u>) is safe to render -->
@@ -247,7 +254,7 @@
 
         <!-- Uploading files -->
         {#if hasUploading}
-            <div class="mt-4 flex flex-col gap-3 text-left">
+            <div class={twJoin("flex flex-col gap-3 text-left", multiple && "mt-4")}>
                 {#each [...uploading.entries()] as [name, pct]}
                     <div class="flex flex-col gap-1">
                         <div class="flex items-center justify-between text-xs">
@@ -266,7 +273,7 @@
         {/if}
 
         {#if files.length > 0}
-            <div class="mt-4 flex flex-col gap-2 text-left" role="list">
+            <div class={twJoin("flex flex-col gap-2 text-left", multiple && "mt-4")} role="list">
                 {#each files as file (file.id)}
                     <div
                         class={twMerge(

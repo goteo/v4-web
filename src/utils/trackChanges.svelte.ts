@@ -7,12 +7,13 @@ import { SvelteSet } from "svelte/reactivity";
  * so a payload can carry only what the user edited. Nested writes (`links.x`) count towards
  * their top-level field, and a field set back to its saved value stops counting.
  *
- * Call `commit()` after a successful save to make the current values the saved ones.
+ * Call `commit()` after a successful save to make the current values the saved ones, or
+ * `commit([field])` when only some fields were saved.
  */
 export function trackChanges<T extends object>(initial: T) {
     const values = $state(initial);
     const changed = new SvelteSet<keyof T>();
-    let saved = $state.snapshot(values) as T;
+    const saved = $state.snapshot(values) as T;
 
     const form = ObservableSlim.create(values, false, (changes) => {
         for (const { currentPath } of changes) {
@@ -26,9 +27,13 @@ export function trackChanges<T extends object>(initial: T) {
         }
     });
 
-    function commit() {
-        saved = $state.snapshot(values) as T;
-        changed.clear();
+    function commit(fields: (keyof T)[] = Object.keys(values) as (keyof T)[]) {
+        const snapshot = $state.snapshot(values) as T;
+
+        for (const field of fields) {
+            saved[field] = snapshot[field];
+            changed.delete(field);
+        }
     }
 
     return { form, changed, commit };
