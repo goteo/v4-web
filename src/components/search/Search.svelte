@@ -33,6 +33,7 @@ Owns the search state and keeps it in sync with the URL query string.
 
     const ITEMS_PER_PAGE = 18;
     const SEARCH_DEBOUNCE_MS = 400;
+    const MIN_TITLE_LENGTH = 3;
 
     let filters = $state<Filters>(untrack(() => initialFilters));
     let campaigns = $state<Campaign[]>([]);
@@ -49,6 +50,11 @@ Owns the search state and keeps it in sync with the URL query string.
     let abortController: AbortController | undefined;
     let searchTimeout: ReturnType<typeof setTimeout> | undefined;
 
+    // Titles shorter than MIN_TITLE_LENGTH are not sent: search as if empty.
+    function effectiveTitle(title?: string) {
+        return title && title.trim().length >= MIN_TITLE_LENGTH ? title : undefined;
+    }
+
     async function fetchPage(pageToFetch: number, append: boolean) {
         abortController?.abort();
         const controller = new AbortController();
@@ -59,11 +65,12 @@ Owns the search state and keeps it in sync with the URL query string.
         error = null;
 
         try {
-            const { status, "status[]": statuses, ...rest } = filters;
+            const { status, "status[]": statuses, title, ...rest } = filters;
 
             const { data, error: apiError } = await apiProjectsGetCollection({
                 query: {
                     ...rest,
+                    title: effectiveTitle(title),
                     "status[]": constrainToPublicStatuses([
                         ...(statuses ?? []),
                         ...(status ? [status] : []),
@@ -113,8 +120,10 @@ Owns the search state and keeps it in sync with the URL query string.
     }
 
     function updateFilters(newFilters: Partial<Filters>) {
+        const previousTitle = effectiveTitle(filters.title);
         filters = { ...filters, ...newFilters };
         updateUrl();
+        if ("title" in newFilters && effectiveTitle(filters.title) === previousTitle) return;
         clearTimeout(searchTimeout);
         searchTimeout = setTimeout(search, SEARCH_DEBOUNCE_MS);
     }
