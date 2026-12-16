@@ -521,7 +521,7 @@
 </div>
 
 {#if showImage}
-    <ImageUploadModal bind:open={showImageModal} onConfirm={insertImages} />
+    <ImageUploadModal bind:open={showImageModal} multiple onConfirm={insertImages} />
 {/if}
 
 <style>

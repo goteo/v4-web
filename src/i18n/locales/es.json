@@ -290,7 +290,10 @@
     "imageUploadModal": {
       "title": "Sube tus imágenes",
       "description": "Añade imágenes o vídeos aquí. Tamaño recomendado {{ size }}",
-      "dropzone": "Arrastra tus archivos aquí o <u>haz clic para seleccionarlos.</u>"
+      "dropzone": "Arrastra tus archivos aquí o <u>haz clic para seleccionarlos.</u>",
+      "titleSingle": "Sube tu imagen",
+      "descriptionSingle": "Añade una imagen aquí. Tamaño recomendado {{ size }}",
+      "dropzoneSingle": "Arrastra tu imagen aquí o <u>haz clic para seleccionarla.</u>"
     },
     "richTextEditor": {
       "toolbar": "Barra de formato de texto",
@@ -2641,6 +2644,9 @@
         "profile": {
           "uploadImage": "Sube nueva imagen",
           "avatarAlt": "Imagen de perfil",
+          "uploadBanner": "Sube imagen de banner",
+          "bannerAlt": "Imagen de banner",
+          "bannerHint": "Banner recomendado 1440 × 400 px (18:5), mínimo 1080 × 300 px",
           "type": {
             "individual": "Persona física",
             "organization": "Persona jurídica"
