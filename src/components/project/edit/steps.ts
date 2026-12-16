@@ -2,6 +2,7 @@ import BudgetStep from "./BudgetStep.svelte";
 import CampaignInfoStep from "./CampaignInfoStep.svelte";
 import CollaborationsStep from "./CollaborationsStep.svelte";
 import ConfigurationStep from "./ConfigurationStep.svelte";
+import OwnerInfoStep from "./OwnerInfoStep.svelte";
 import RewardsStep from "./RewardsStep.svelte";
 
 import type { Component } from "svelte";
@@ -29,7 +30,7 @@ export const steps: ProjectEditorStep[] = [
     toStep("3", RewardsStep),
     toStep("4", CollaborationsStep),
     toStep("5", BudgetStep),
-    // toStep("6", OwnerInfoStep),
+    toStep("6", OwnerInfoStep),
 ];
 
 export function getStepComponent(id: string): Component<any> {

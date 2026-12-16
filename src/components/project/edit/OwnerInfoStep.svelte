@@ -6,13 +6,20 @@
 </script>
 
 <script lang="ts">
+    import { onMount } from "svelte";
+
     import { locale, t } from "../../../i18n/store";
+    import { CertificateError, promoterService } from "../../../services/promoterService";
     import { getDefaultCountry } from "../../../utils/consts";
     import { getCountries } from "../../../utils/countries";
+    import { formatDate } from "../../../utils/dates";
+    import { extractId } from "../../../utils/extractId";
     import { useFormDraft, restoreFields } from "../../../utils/forms/useFormDraft.svelte";
+    import { formatFileSize } from "../../../utils/media/formatFileSize";
     import { zOwnerInfoForm } from "../../../validation/ownerInfoValidation";
     import Close from "../../icons/navigation/Close.svelte";
     import Button from "../../library/buttons/Button.svelte";
+    import Loader from "../../library/feedback/Loader.svelte";
     import Checkbox from "../../library/inputs/Checkbox.svelte";
     import FileUpload from "../../library/inputs/FileUpload.svelte";
     import RadioButton from "../../library/inputs/RadioButton.svelte";
@@ -22,14 +29,22 @@
     import ToggleSwitch from "../../library/inputs/ToggleSwitch.svelte";
     import Title from "../../library/typography/Title.svelte";
 
+    import type { Promoter } from "../../../openapi/client";
     import type { ProjectDraftStore } from "../../../stores/drafts/draftsStore";
+    import type { UploadResult } from "../../../utils/media/imageUpload";
+    import type { UploadedObject } from "../../../utils/media/objectStorage.types";
     import type { z } from "zod";
 
     let { draft, onPublish }: { draft: ProjectDraftStore; onPublish?: () => void } = $props();
 
     type FieldName = keyof typeof zOwnerInfoForm.shape;
 
+    const CERTIFICATE_MAX_MB = 10;
+
     const projectId = $draft.actual.id;
+
+    /** The promoter is who owns the project, not who edits it: admins edit projects of others. */
+    const ownerId = extractId($draft.actual.owner)!;
 
     /**
      * None of these fields are part of the project draft, so the step is the only place that
@@ -50,7 +65,7 @@
                 { id: crypto.randomUUID(), type: "phone", value: "", preferred: false },
             ],
             iban: "",
-            bankCertificate: [],
+            bankCertificate: "",
             termsAccepted: false,
         },
     );
@@ -80,6 +95,58 @@
     }
 
     let validation = $state<Partial<Record<FieldName, z.core.$ZodIssue[]>>>({});
+
+    let certificateFiles = $state<UploadedObject[]>([]);
+    let certificateName = $state("");
+    let certificateLoading = $state(true);
+    let certificateLoadFailed = $state(false);
+
+    function showCertificate(promoter: Promoter) {
+        form.bankCertificate = promoter.bankCertificateUploadedAt ?? "";
+        certificateName = promoter.bankCertificateName ?? "";
+    }
+
+    onMount(async () => {
+        try {
+            showCertificate(await promoterService.getPromoter(ownerId));
+
+            if (form.bankCertificate) {
+                validation.bankCertificate = undefined;
+            }
+        } catch (err) {
+            console.error("Failed to check the bank certificate:", err);
+            certificateLoadFailed = true;
+        } finally {
+            certificateLoading = false;
+        }
+    });
+
+    async function uploadCertificate(file: File): Promise<UploadResult> {
+        try {
+            showCertificate(await promoterService.uploadCertificate(ownerId, file));
+        } catch (err) {
+            console.error("Failed to upload the bank certificate:", err);
+
+            const status = err instanceof CertificateError ? err.status : undefined;
+
+            throw new Error(
+                $t(promoterService.certificateErrorKey(status), {
+                    file: file.name,
+                    max: formatFileSize(CERTIFICATE_MAX_MB * 1024 * 1024),
+                }),
+                { cause: err },
+            );
+        }
+
+        // The certificate has no public address
+        return { url: "", key: "" };
+    }
+
+    function handleCertificateUploaded() {
+        certificateFiles = [];
+        certificateLoadFailed = false;
+        validate("bankCertificate");
+    }
 
     let preferredIndex = $derived(form.contacts.findIndex((c) => c.preferred));
 
@@ -431,16 +498,63 @@
                     <p class="text-content text-base">
                         {$t("pages.project.edit.aboutYou.paymentData.bankCertificateHelper")}
                     </p>
-                    <FileUpload
-                        bind:files={form.bankCertificate}
-                        onUpload={() => validate("bankCertificate")}
-                        error={getValidationMessage("bankCertificate")}
-                        accept={["application/pdf", "image/jpeg", "image/png"]}
-                        maxSizeMB={10}
-                        ariaLabel={$t(
-                            "pages.project.edit.aboutYou.paymentData.bankCertificateAriaLabel",
-                        )}
-                    />
+                    {#if certificateLoading}
+                        <Loader />
+                    {:else}
+                        {#if form.bankCertificate}
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-content text-base">
+                                        {$t(
+                                            "pages.project.edit.aboutYou.paymentData.bankCertificateUploadedAt",
+                                            {
+                                                date: formatDate(
+                                                    new Date(form.bankCertificate),
+                                                    $locale,
+                                                ),
+                                            },
+                                        )}
+                                    </p>
+                                    {#if certificateName}
+                                        <p class="text-base font-bold break-all text-black">
+                                            {certificateName}
+                                        </p>
+                                    {/if}
+                                </div>
+                                <Button
+                                    href={`/api/relay/v4/users/${ownerId}/promoter/certificate`}
+                                    download
+                                    kind="ghost"
+                                    size="sm"
+                                >
+                                    {$t(
+                                        "pages.project.edit.aboutYou.paymentData.bankCertificateDownload",
+                                    )}
+                                </Button>
+                            </div>
+                            <p class="text-content text-sm">
+                                {$t(
+                                    "pages.project.edit.aboutYou.paymentData.bankCertificateReplace",
+                                )}
+                            </p>
+                        {/if}
+                        <FileUpload
+                            bind:files={certificateFiles}
+                            multiple={false}
+                            upload={uploadCertificate}
+                            onUpload={handleCertificateUploaded}
+                            error={certificateLoadFailed
+                                ? $t(
+                                      "pages.project.edit.aboutYou.paymentData.bankCertificateLoadFailed",
+                                  )
+                                : getValidationMessage("bankCertificate")}
+                            accept={["application/pdf", "image/jpeg", "image/png"]}
+                            maxSizeMB={CERTIFICATE_MAX_MB}
+                            ariaLabel={$t(
+                                "pages.project.edit.aboutYou.paymentData.bankCertificateAriaLabel",
+                            )}
+                        />
+                    {/if}
                 </div>
             </div>
         </div>

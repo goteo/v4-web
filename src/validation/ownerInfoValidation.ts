@@ -2,8 +2,6 @@ import { z } from "zod";
 
 import { taxIdIssue } from "./registerValidation";
 
-import type { UploadedObject } from "../utils/media/objectStorage.types";
-
 const REQUIRED = "system.validation.requiredField";
 
 const zRequiredField = () => z.string().trim().min(1, { error: REQUIRED });
@@ -65,7 +63,8 @@ export const zOwnerInfoForm = z
         iban: zRequiredField().refine(isValidIban, {
             error: "pages.project.edit.aboutYou.paymentData.ibanInvalid",
         }),
-        bankCertificate: z.array(z.custom<UploadedObject>()).min(1, { error: REQUIRED }),
+        /** When the certificate was uploaded: the file itself is only in the API */
+        bankCertificate: zRequiredField(),
         termsAccepted: z
             .boolean()
             .refine(Boolean, { error: "system.validation.project.terms.required" }),

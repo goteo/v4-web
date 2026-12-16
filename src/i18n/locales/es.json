@@ -1132,6 +1132,11 @@
             "bankCertificate": "Certificado de titularidad de cuenta",
             "bankCertificateHelper": "Adjunta el documento que acredita la titularidad de la cuenta bancaria.",
             "bankCertificateAriaLabel": "Subir certificado de titularidad",
+            "bankCertificateUploadedAt": "Certificado subido el {{ date }}",
+            "bankCertificateDownload": "Descargar certificado",
+            "bankCertificateReplace": "Si subes otro archivo, sustituirá al actual.",
+            "bankCertificateInvalid": "El archivo no es válido. Sube un PDF, JPG o PNG de 10 MB como máximo.",
+            "bankCertificateLoadFailed": "No se pudo comprobar si ya hay un certificado subido. Recarga la página para volver a intentarlo.",
             "ibanInvalid": "El formato del IBAN no es válido"
           },
           "validation": {
