@@ -891,7 +891,7 @@
           },
           "release": {
             "title": "Data de sortida a campanya",
-            "subtitle": "Tingues en compte que les campanyes de micromecenatge tenen una durada mínima de 40 dies",
+            "subtitle": "Tingues en compte que la data de llançament ha de ser com a mínim d'aquí a {{ days }} dies, el temps que necessitem per revisar el teu projecte",
             "passed": "Aquest projecte ja ha sortit a campanya i no es pot modificar la seva data de sortida"
           },
           "rounds": {
@@ -1162,7 +1162,7 @@
         },
         "release": {
           "title": "Data de llançament de la campanya",
-          "subtitle": "(Tingues en compte que les campanyes de crowdfunding tenen una durada mínima de 40 dies)",
+          "subtitle": "(Tingues en compte que la data de llançament ha de ser com a mínim d'aquí a {{ days }} dies, el temps que necessitem per revisar el teu projecte)",
           "label": "Data de llançament aproximada"
         },
         "terms": {
