@@ -157,7 +157,7 @@
         if (!root) return;
         applyLimits();
         const observer = new MutationObserver(() => applyLimits());
-        observer.observe(root, { childList: true, subtree: true });
+        observer.observe(root, { childList: true, characterData: true, subtree: true });
         return () => observer.disconnect();
     });
 

@@ -891,7 +891,7 @@
           },
           "release": {
             "title": "Fecha de salida a campaña",
-            "subtitle": "Ten en cuenta que las campañas de crowdfunding tienen una duración mínima de 40 días",
+            "subtitle": "Ten en cuenta que la fecha de salida debe ser como mínimo dentro de {{ days }} días, el tiempo que necesitamos para revisar tu proyecto",
             "passed": "Este proyecto ya salió a campaña y no se puede modificar su fecha de salida"
           },
           "rounds": {
@@ -1162,7 +1162,7 @@
         },
         "release": {
           "title": "Fecha de salida a campaña",
-          "subtitle": "(Ten en cuenta que las campañas de crowdfunding tienen una duración mínima de 40 días)",
+          "subtitle": "(Ten en cuenta que la fecha de salida debe ser como mínimo dentro de {{ days }} días, el tiempo que necesitamos para revisar tu proyecto)",
           "label": "Fecha de salida aproximada"
         },
         "terms": {

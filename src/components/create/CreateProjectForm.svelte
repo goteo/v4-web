@@ -12,7 +12,12 @@
         apiThemesIdOrSlugGetUrl,
     } from "../../openapi/client";
     import { client } from "../../openapi/client/client.gen";
-    import { CAMPAIGN_MAX_END_DATE, CAMPAIGN_MIN_START_DATE, formatDate } from "../../utils/dates";
+    import {
+        CAMPAIGN_MAX_END_DATE,
+        CAMPAIGN_MIN_REV_DAYS,
+        CAMPAIGN_MIN_START_DATE,
+        formatDate,
+    } from "../../utils/dates";
     import { useFormDraft, restoreFields } from "../../utils/forms/useFormDraft.svelte";
     import { getValidationParams } from "../../utils/validation";
     import {
@@ -416,7 +421,7 @@
                 {$t("pages.project.create.release.title")}
             </Title>
             <p class="text-black transition-all duration-300 ease-in-out">
-                {$t("pages.project.create.release.subtitle")}
+                {$t("pages.project.create.release.subtitle", { days: CAMPAIGN_MIN_REV_DAYS })}
             </p>
             <DateInput
                 min={CAMPAIGN_MIN_START_DATE}
