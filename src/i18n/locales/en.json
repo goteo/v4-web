@@ -891,7 +891,7 @@
           },
           "release": {
             "title": "Campaign launch date",
-            "subtitle": "Please note that crowdfunding campaigns have a minimum duration of 40 days",
+            "subtitle": "Please note that the release date must be at least {{ days }} days from now, which is the time we need to review your project",
             "passed": "This project has already launched as a campaign and its launch date cannot be changed"
           },
           "rounds": {
@@ -1162,7 +1162,7 @@
         },
         "release": {
           "title": "Campaign launch date",
-          "subtitle": "(Please note that crowdfunding campaigns have a minimum duration of 40 days)",
+          "subtitle": "(Please note that the release date must be at least {{ days }} days from now, which is the time we need to review your project)",
           "label": "Approximate launch date"
         },
         "terms": {
