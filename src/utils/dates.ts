@@ -89,19 +89,23 @@ export function parseDate(raw: string | undefined, now: Date = new Date()): Date
     return new Date(year, month - 1, day);
 }
 
-function getMinStartDate() {
-    const minStartDate = getDateInFuture(
-        86400000 * parseInt(import.meta.env.PUBLIC_CAMPAIGN_MIN_REV_DAYS || 1),
-    );
+/**
+ * Minimum days the platform needs to review a project before its campaign can start.
+ * Read from `PUBLIC_CAMPAIGN_MIN_REV_DAYS`. When empty will default to 1 day.
+ */
+export const CAMPAIGN_MIN_REV_DAYS = parseInt(import.meta.env.PUBLIC_CAMPAIGN_MIN_REV_DAYS || 1);
 
-    minStartDate.setHours(0, 0, 0);
+function getMinStartDate() {
+    const minStartDate = getDateInFuture(86400000 * CAMPAIGN_MIN_REV_DAYS);
+
+    minStartDate.setHours(0, 0, 0, 0);
 
     return minStartDate;
 }
 
 /**
  * Earliest date a project may start its campaign, as calculated from the platform's minimum review days.
- * Calculated from `PUBLIC_CAMPAIGN_MIN_REV_DAYS`. When empty will default to 1 day from now.
+ * Calculated from `CAMPAIGN_MIN_REV_DAYS`.
  */
 export const CAMPAIGN_MIN_START_DATE = getMinStartDate();
 
