@@ -5,6 +5,7 @@ import type { APIRoute } from "astro";
 // Whitelist of safe response headers to forward to the client
 const SAFE_RESPONSE_HEADERS = [
     "content-type",
+    "content-disposition",
     "content-language",
     "content-length",
     "cache-control",
@@ -12,6 +13,7 @@ const SAFE_RESPONSE_HEADERS = [
     "last-modified",
     "expires",
     "vary",
+    "x-content-type-options",
 ];
 
 const UNSAFE_REQUEST_HEADERS = ["host", "content-length", "connection", "transfer-encoding"];
@@ -49,9 +51,11 @@ export const ALL: APIRoute = async ({ request, cookies, params }) => {
             }
         }
 
-        let reqBody: string | null = null;
+        // Bodies are relayed as bytes: reading them as text corrupts binary files
+        let reqBody: ArrayBuffer | null = null;
         if (request.method === "POST" || request.method === "PUT" || request.method === "PATCH") {
-            reqBody = await request.text();
+            const buffer = await request.arrayBuffer();
+            reqBody = buffer.byteLength > 0 ? buffer : null;
         }
 
         const response = await fetch(url, {
@@ -60,7 +64,8 @@ export const ALL: APIRoute = async ({ request, cookies, params }) => {
             body: reqBody,
         });
 
-        const resBody = await response.text();
+        const resBuffer = await response.arrayBuffer();
+        const resBody = resBuffer.byteLength > 0 ? resBuffer : null;
 
         const resHeaders = new Headers();
         response.headers.forEach((value, key) => {

@@ -164,6 +164,14 @@ export const apiProjectUpdatesIdGetUrl = '/v4/project_updates/{id}';
 
 export const apiProjectUpdatesIdPatchUrl = '/v4/project_updates/{id}';
 
+export const apiUsersIdpromoterGetUrl = '/v4/users/{id}/promoter';
+
+export const apiUsersIdpromoterPatchUrl = '/v4/users/{id}/promoter';
+
+export const apiUsersIdpromotercertificateGetUrl = '/v4/users/{id}/promoter/certificate';
+
+export const apiUsersIdpromotercertificatePostUrl = '/v4/users/{id}/promoter/certificate';
+
 export const apiThemesGetCollectionUrl = '/v4/themes';
 
 export const apiThemesPostUrl = '/v4/themes';

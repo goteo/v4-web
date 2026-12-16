@@ -908,7 +908,7 @@ export const zProjectTotalizedMoneyJsonld = zHydraItemBaseSchema.and(z.object({
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export const zProjectBudgetItem = z.object({
     id: z.int().readonly().optional(),
@@ -928,7 +928,7 @@ export const zProjectBudgetItem = z.object({
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export const zProjectBudgetItemCsv = z.object({
     id: z.int().readonly().optional(),
@@ -948,7 +948,7 @@ export const zProjectBudgetItemCsv = z.object({
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export const zProjectBudgetItemJsonMergePatch = z.object({
     id: z.int().readonly().optional(),
@@ -968,7 +968,7 @@ export const zProjectBudgetItemJsonMergePatch = z.object({
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export const zProjectBudgetItemJsonld = zHydraItemBaseSchema.and(z.object({
     id: z.int().readonly().optional(),
@@ -1616,6 +1616,141 @@ export const zProjectVideoJsonld = z.object({
     cover: z.string().nullish(),
     thumbnail: z.string().nullish()
 });
+
+export const zPromoterContact = z.object({
+    type: z.enum([
+        'email',
+        'phone',
+        'text'
+    ]).nullable(),
+    value: z.string().max(255).nullable(),
+    preferred: z.boolean().optional()
+});
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export const zPromoter = z.object({
+    user: z.string().readonly().optional(),
+    iban: z.string().nullish(),
+    contacts: z.array(zPromoterContact).min(1).nullish(),
+    termsVersion: z.string().min(1).max(255).nullish(),
+    termsAcceptedAt: z.iso.datetime().readonly().nullish(),
+    bankCertificateName: z.string().readonly().nullish(),
+    bankCertificateUploadedAt: z.iso.datetime().readonly().nullish()
+});
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export const zPromoterJsonMergePatch = z.object({
+    user: z.string().readonly().optional(),
+    iban: z.string().nullish(),
+    contacts: z.array(zPromoterContact).min(1).nullish(),
+    termsVersion: z.string().min(1).max(255).nullish(),
+    termsAcceptedAt: z.iso.datetime().readonly().nullish(),
+    bankCertificateName: z.string().readonly().nullish(),
+    bankCertificateUploadedAt: z.iso.datetime().readonly().nullish()
+});
+
+export const zPromoterContactBinary = z.object({
+    type: z.enum([
+        'email',
+        'phone',
+        'text'
+    ]).nullable(),
+    value: z.string().max(255).nullable(),
+    preferred: z.boolean().optional()
+});
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export const zPromoterBinary = z.object({
+    user: z.string().readonly().optional(),
+    iban: z.string().nullish(),
+    contacts: z.array(zPromoterContactBinary).min(1).nullish(),
+    termsVersion: z.string().min(1).max(255).nullish(),
+    termsAcceptedAt: z.iso.datetime().readonly().nullish(),
+    bankCertificateName: z.string().readonly().nullish(),
+    bankCertificateUploadedAt: z.iso.datetime().readonly().nullish()
+});
+
+export const zPromoterContactCsv = z.object({
+    type: z.enum([
+        'email',
+        'phone',
+        'text'
+    ]).nullable(),
+    value: z.string().max(255).nullable(),
+    preferred: z.boolean().optional()
+});
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export const zPromoterCsv = z.object({
+    user: z.string().readonly().optional(),
+    iban: z.string().nullish(),
+    contacts: z.array(zPromoterContactCsv).min(1).nullish(),
+    termsVersion: z.string().min(1).max(255).nullish(),
+    termsAcceptedAt: z.iso.datetime().readonly().nullish(),
+    bankCertificateName: z.string().readonly().nullish(),
+    bankCertificateUploadedAt: z.iso.datetime().readonly().nullish()
+});
+
+export const zPromoterContactJsonld = z.object({
+    type: z.enum([
+        'email',
+        'phone',
+        'text'
+    ]).nullable(),
+    value: z.string().max(255).nullable(),
+    preferred: z.boolean().optional()
+});
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export const zPromoterJsonld = zHydraItemBaseSchema.and(z.object({
+    user: z.string().readonly().optional(),
+    iban: z.string().nullish(),
+    contacts: z.array(zPromoterContactJsonld).min(1).nullish(),
+    termsVersion: z.string().min(1).max(255).nullish(),
+    termsAcceptedAt: z.iso.datetime().readonly().nullish(),
+    bankCertificateName: z.string().readonly().nullish(),
+    bankCertificateUploadedAt: z.iso.datetime().readonly().nullish()
+}));
 
 export const zTerritory = z.object({
     country: z.string().nullable(),
@@ -3848,6 +3983,54 @@ export const zApiProjectUpdatesIdPatchPath = z.object({
  * ProjectUpdate resource updated
  */
 export const zApiProjectUpdatesIdPatchResponse = zProjectUpdate;
+
+export const zApiUsersIdpromoterGetPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Promoter resource
+ */
+export const zApiUsersIdpromoterGetResponse = zPromoter;
+
+/**
+ * The updated Promoter resource
+ */
+export const zApiUsersIdpromoterPatchBody = zPromoterJsonMergePatch;
+
+export const zApiUsersIdpromoterPatchPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Promoter resource updated
+ */
+export const zApiUsersIdpromoterPatchResponse = zPromoter;
+
+export const zApiUsersIdpromotercertificateGetPath = z.object({
+    id: z.string()
+});
+
+/**
+ * The bank certificate file, as it was uploaded
+ */
+export const zApiUsersIdpromotercertificateGetResponse = z.string();
+
+/**
+ * PDF, JPG or PNG document proving the ownership of the bank account. Up to 10 MiB. Replaces the previous one.
+ */
+export const zApiUsersIdpromotercertificatePostBody = z.object({
+    file: z.string()
+});
+
+export const zApiUsersIdpromotercertificatePostPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Promoter resource created
+ */
+export const zApiUsersIdpromotercertificatePostResponse = zPromoter;
 
 export const zApiThemesGetCollectionQuery = z.object({
     page: z.int().optional().default(1),

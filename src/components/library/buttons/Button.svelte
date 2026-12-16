@@ -19,6 +19,7 @@
     interface Props extends Omit<HTMLButtonAttributes, "class"> {
         children: Snippet;
         href?: HTMLAnchorAttributes["href"];
+        download?: HTMLAnchorAttributes["download"];
         class?: ClassNameValue;
         size?: keyof typeof sizeStyles;
         kind?: keyof typeof kindStyles;
