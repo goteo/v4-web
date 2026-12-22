@@ -4,16 +4,17 @@ import { isSupportedLocale, type Locale } from "../i18n/locales";
 import { locale } from "../i18n/store";
 
 /**
- * Drafts of the forms the visitor has filled in, kept so a language switch does not throw
- * the work away.
+ * Drafts of the forms the visitor has filled in, kept so neither a language switch nor a
+ * reload throws the work away.
  *
- * Switching the UI language is a full navigation (see `UiLanguages.svelte`), so every island
- * unmounts and whatever it held in `$state` is gone. A plain variable would not survive that,
- * hence `sessionStorage`: it lives as long as the tab does, which is exactly the lifetime a
- * half-filled form is worth.
+ * Switching the UI language is a full navigation (see `UiLanguages.svelte`), and a reload
+ * also replaces the page, so whatever an island held in `$state` is gone. A plain variable
+ * would not survive either, hence `sessionStorage`: it lives as long as the tab does, which
+ * is exactly the lifetime a half-filled form is worth.
  *
- * Nothing is written until the language actually changes: the forms of the page register
- * here, and their values are read at that moment, when the page is about to go away.
+ * Forms register here and their values are read right before a language switch. Forms that
+ * opt into `persistOnChange` also write their values as they change, so a plain reload
+ * recovers them too.
  */
 const STORAGE_KEY = "goteo-form-drafts";
 
@@ -28,8 +29,8 @@ export interface FormDraftSnapshot {
 /**
  * The forms of this page and how to read their values.
  *
- * The values are read when the language changes, not while they are typed, so a form that
- * sits still costs nothing.
+ * All of them are read when the language changes. Forms that opt into `persistOnChange` are
+ * also read as their values change, so they survive a reload.
  */
 const registry = new Map<string, () => Record<string, unknown>>();
 
@@ -84,9 +85,6 @@ export function unregisterFormDraft(formId: string): void {
 
 /**
  * Writes down what the forms of this page hold.
- *
- * This is the only moment anything is written to the storage: the language is changing and
- * the page is about to be replaced, so the values have to outlive it.
  */
 export function persistFormDrafts(): void {
     if (!isBrowser() || registry.size === 0) return;
@@ -127,8 +125,8 @@ function readSnapshot(): string | null {
 /**
  * Reads what was written down and drops the persistent copy right away.
  *
- * Only a page served in another language gets the values back: that is what tells a language
- * switch apart from an ordinary reload.
+ * Once read, the values live in memory until a form changes them, so a language switch and
+ * an ordinary reload both bring them back.
  */
 export function recoverFormDrafts(): void {
     const raw = readSnapshot();
@@ -153,8 +151,6 @@ export function recoverFormDrafts(): void {
 
     if (!snapshot?.forms) return;
 
-    if (snapshot.locale === getPageLocale()) return;
-
     recoveredForms.set(snapshot.forms);
 }
 
@@ -163,6 +159,32 @@ export function recoverFormDrafts(): void {
  */
 export function getRecoveredForm(formId: string): Record<string, unknown> | undefined {
     return get(recoveredForms)[formId];
+}
+
+/**
+ * Drops the draft of a form, for example once it has been submitted successfully.
+ */
+export function clearFormDraft(formId: string): void {
+    recoveredForms.update((forms) => {
+        if (!(formId in forms)) return forms;
+        const next = { ...forms };
+        delete next[formId];
+        return next;
+    });
+
+    const raw = readSnapshot();
+
+    if (!raw) return;
+
+    try {
+        const snapshot = JSON.parse(raw) as FormDraftSnapshot;
+        if (!snapshot?.forms || !(formId in snapshot.forms)) return;
+
+        delete snapshot.forms[formId];
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+    } catch (e) {
+        console.error("Form draft could not be cleared:", e);
+    }
 }
 
 /**

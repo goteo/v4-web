@@ -1153,7 +1153,7 @@
         },
         "themes": {
           "title": "¿Qué tema se ajusta a tu proyecto?",
-          "subtitle": "(Opcional, puedes elegir uno)"
+          "subtitle": "(Opcional, puedes elegir un máximo de 2)"
         },
         "address": {
           "title": "¿Cuál es la dirección del proyecto?",
