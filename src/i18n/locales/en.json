@@ -1153,7 +1153,7 @@
         },
         "themes": {
           "title": "Which theme fits your project?",
-          "subtitle": "(Optional, you can choose one)"
+          "subtitle": "(Optional, you can choose up to 2)"
         },
         "address": {
           "title": "What is the project address?",
