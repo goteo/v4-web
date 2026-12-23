@@ -27,6 +27,9 @@
     function handleClick(option: Category | Theme): void {
         if (isSelected(option)) {
             selectedIds = selectedIds.filter((id) => id !== option.id);
+        } else if (max !== undefined && selectedIds.length >= max) {
+            const kept = max > 1 ? selectedIds.slice(-(max - 1)) : [];
+            selectedIds = [...kept, option.id!];
         } else {
             selectedIds = selectedIds.concat(option.id!);
         }
@@ -34,22 +37,6 @@
         selected = options.filter((option) => selectedIds.includes(option.id!));
 
         onChange?.(selected, option);
-    }
-
-    function calcTagType(option: Category | Theme) {
-        if (max === selectedIds.length) {
-            return isSelected(option) ? "active" : "ghost";
-        }
-
-        return isSelected(option) ? "active" : "default";
-    }
-
-    function calcTagDisabled(option: Category | Theme) {
-        if (max === selectedIds.length && !isSelected(option)) {
-            return true;
-        }
-
-        return false;
     }
 </script>
 
@@ -63,8 +50,7 @@
         >
             {#each options as option}
                 <CategoryOption
-                    type={calcTagType(option)}
-                    disabled={calcTagDisabled(option)}
+                    type={isSelected(option) ? "active" : "default"}
                     onclick={() => handleClick(option)}
                 >
                     {option.name}
