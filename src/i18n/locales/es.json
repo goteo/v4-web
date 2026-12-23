@@ -854,7 +854,8 @@
       "edit": {
         "title": "Editando proyecto: {{ project }}",
         "validation": {
-          "titleBadFormat": "El título debe contener al menos una letra."
+          "titleBadFormat": "El título debe contener al menos una letra.",
+          "subtitleTooLong": "El subtítulo no puede superar los {{ max }} caracteres."
         },
         "header": {
           "titlePlaceholder": "Título de proyecto",
@@ -1178,7 +1179,8 @@
           "territoryMissing": "Debes especificar un lugar.",
           "releaseMissing": "Debes especificar una fecha de salida aproximada",
           "titleInUse": "Ya existe un proyecto con este título.",
-          "subtitleMissing": "Debes añadir una breve descripción del proyecto."
+          "subtitleMissing": "Debes añadir una breve descripción del proyecto.",
+          "subtitleTooLong": "La descripción no puede superar los {{ max }} caracteres."
         }
       },
       "view": {

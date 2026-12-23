@@ -20,6 +20,7 @@
     import { zProjectProjectUpdationDtoJsonMergePatch } from "../../../openapi/client/zod.gen";
     import { PUBLISH_TRANSITIONS } from "../../../utils/projectStatus";
     import { validate, type ValidationError } from "../../../utils/validation";
+    import { zProjectSubtitle } from "../../../validation/projectValidation";
     import TranslationLanguages from "../../admin/TranslationLanguages.svelte";
     import EditIcon from "../../icons/actions/Edit.svelte";
     import Bullet from "../../icons/Bullet.svelte";
@@ -87,7 +88,15 @@
     }
 
     function handleSubtitleChange(subtitle: string) {
-        draft.patch({ subtitle });
+        const { success } = zProjectSubtitle.safeParse(subtitle);
+
+        if (success) draft.patch({ subtitle });
+
+        errorMessage = success
+            ? undefined
+            : $t("pages.project.edit.validation.subtitleTooLong", {
+                  max: String(zProjectSubtitle.maxLength),
+              });
     }
 
     /**
