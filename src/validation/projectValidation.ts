@@ -14,10 +14,13 @@ export const zProjectCampaignRelease = z
         params: { max: CAMPAIGN_MAX_END_DATE },
     });
 
+// The API limits the subtitle to 255 characters, the generated schema does not
+export const zProjectSubtitle = z.string().trim().max(255);
+
 // The API rejects a blank subtitle, the generated schema accepts it; it also allows two themes
 export const zCreateProjectForm = zProjectProjectCreationDto
     .extend({
-        subtitle: z.string().trim().min(1),
+        subtitle: zProjectSubtitle.min(1),
         themes: z.array(z.string()).max(2).optional(),
     })
     .superRefine((form, ctx) => {

@@ -198,6 +198,12 @@
             return $t("pages.project.create.validation.subtitleMissing");
         }
 
+        if (issue.code === "too_big" && field === "subtitle") {
+            return $t("pages.project.create.validation.subtitleTooLong", {
+                max: String(issue.maximum),
+            });
+        }
+
         if (issue.code === "too_small" && field === "categories") {
             return $t("pages.project.create.validation.categoriesNotEnough", {
                 min: String(issue.minimum),
