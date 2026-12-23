@@ -2456,7 +2456,8 @@ export type Project = {
      */
     readonly rewards?: Array<string>;
     /**
-     * A detailed breakdown of the budget for this Project, as described by the associated BudgetItems.
+     * A detailed breakdown of the budget for this Project, as described by the associated BudgetItems.\
+     * It is updated every time a BudgetItem of this Project is created, updated or deleted.
      */
     readonly budget?: Budget;
     /**
@@ -2688,7 +2689,8 @@ export type ProjectCsv = {
      */
     readonly rewards?: Array<string>;
     /**
-     * A detailed breakdown of the budget for this Project, as described by the associated BudgetItems.
+     * A detailed breakdown of the budget for this Project, as described by the associated BudgetItems.\
+     * It is updated every time a BudgetItem of this Project is created, updated or deleted.
      */
     readonly budget?: BudgetCsv;
     /**
@@ -2797,7 +2799,8 @@ export type ProjectJsonld = HydraItemBaseSchema & {
      */
     readonly rewards?: Array<string>;
     /**
-     * A detailed breakdown of the budget for this Project, as described by the associated BudgetItems.
+     * A detailed breakdown of the budget for this Project, as described by the associated BudgetItems.\
+     * It is updated every time a BudgetItem of this Project is created, updated or deleted.
      */
     readonly budget?: BudgetJsonld;
     /**
@@ -2829,7 +2832,7 @@ export type ProjectJsonld = HydraItemBaseSchema & {
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export type ProjectBudgetItem = {
     readonly id?: number;
@@ -2863,7 +2866,7 @@ export type ProjectBudgetItem = {
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export type ProjectBudgetItemCsv = {
     readonly id?: number;
@@ -2897,7 +2900,7 @@ export type ProjectBudgetItemCsv = {
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export type ProjectBudgetItemJsonMergePatch = {
     readonly id?: number;
@@ -2931,7 +2934,7 @@ export type ProjectBudgetItemJsonMergePatch = {
 /**
  * A Project's budget is composed via BudgetItem records.\
  * \
- * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is then calculated from the related BudgetItems.
+ * Each BudgetItem describes one specific monetary necessity. The total budget of a Project is calculated from the related BudgetItems and updated every time one of them is created, updated or deleted.
  */
 export type ProjectBudgetItemJsonld = HydraItemBaseSchema & {
     readonly id?: number;
@@ -4166,6 +4169,256 @@ export type ProjectVideoJsonld = {
     src?: string | null;
     cover?: string | null;
     thumbnail?: string | null;
+};
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export type Promoter = {
+    readonly user?: string;
+    /**
+     * International Bank Account Number (IBAN) of the account where the funds are to be received.
+     */
+    iban?: string | null;
+    /**
+     * Means to privately reach the Promoter, exactly one of them must be the preferred one.\
+     * Never made public.
+     */
+    contacts?: Array<PromoterContact> | null;
+    /**
+     * The version of the promoter terms accepted. Sending it counts as accepting that version.
+     */
+    termsVersion?: string | null;
+    /**
+     * When was the current `termsVersion` accepted.
+     */
+    readonly termsAcceptedAt?: string | null;
+    /**
+     * The file name of the bank certificate as it was uploaded, if there is one.
+     */
+    readonly bankCertificateName?: string | null;
+    /**
+     * When was the bank certificate uploaded, if there is one.
+     */
+    readonly bankCertificateUploadedAt?: string | null;
+};
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export type PromoterBinary = {
+    readonly user?: string;
+    /**
+     * International Bank Account Number (IBAN) of the account where the funds are to be received.
+     */
+    iban?: string | null;
+    /**
+     * Means to privately reach the Promoter, exactly one of them must be the preferred one.\
+     * Never made public.
+     */
+    contacts?: Array<PromoterContactBinary> | null;
+    /**
+     * The version of the promoter terms accepted. Sending it counts as accepting that version.
+     */
+    termsVersion?: string | null;
+    /**
+     * When was the current `termsVersion` accepted.
+     */
+    readonly termsAcceptedAt?: string | null;
+    /**
+     * The file name of the bank certificate as it was uploaded, if there is one.
+     */
+    readonly bankCertificateName?: string | null;
+    /**
+     * When was the bank certificate uploaded, if there is one.
+     */
+    readonly bankCertificateUploadedAt?: string | null;
+};
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export type PromoterCsv = {
+    readonly user?: string;
+    /**
+     * International Bank Account Number (IBAN) of the account where the funds are to be received.
+     */
+    iban?: string | null;
+    /**
+     * Means to privately reach the Promoter, exactly one of them must be the preferred one.\
+     * Never made public.
+     */
+    contacts?: Array<PromoterContactCsv> | null;
+    /**
+     * The version of the promoter terms accepted. Sending it counts as accepting that version.
+     */
+    termsVersion?: string | null;
+    /**
+     * When was the current `termsVersion` accepted.
+     */
+    readonly termsAcceptedAt?: string | null;
+    /**
+     * The file name of the bank certificate as it was uploaded, if there is one.
+     */
+    readonly bankCertificateName?: string | null;
+    /**
+     * When was the bank certificate uploaded, if there is one.
+     */
+    readonly bankCertificateUploadedAt?: string | null;
+};
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export type PromoterJsonMergePatch = {
+    readonly user?: string;
+    /**
+     * International Bank Account Number (IBAN) of the account where the funds are to be received.
+     */
+    iban?: string | null;
+    /**
+     * Means to privately reach the Promoter, exactly one of them must be the preferred one.\
+     * Never made public.
+     */
+    contacts?: Array<PromoterContact> | null;
+    /**
+     * The version of the promoter terms accepted. Sending it counts as accepting that version.
+     */
+    termsVersion?: string | null;
+    /**
+     * When was the current `termsVersion` accepted.
+     */
+    readonly termsAcceptedAt?: string | null;
+    /**
+     * The file name of the bank certificate as it was uploaded, if there is one.
+     */
+    readonly bankCertificateName?: string | null;
+    /**
+     * When was the bank certificate uploaded, if there is one.
+     */
+    readonly bankCertificateUploadedAt?: string | null;
+};
+
+/**
+ * Promoters hold the private data of a User needed to fund the Projects they own:
+ * how to reach them, the bank account receiving the funds and the acceptance of the terms.\
+ * \
+ * The name, legal form and tax ID of a Promoter are those in the User, Person and Organization resources.\
+ * \
+ * All Promoter records are only visible to their respective owners and platform admins.
+ * Sensitive data is encrypted before being stored in the database.
+ */
+export type PromoterJsonld = HydraItemBaseSchema & {
+    readonly user?: string;
+    /**
+     * International Bank Account Number (IBAN) of the account where the funds are to be received.
+     */
+    iban?: string | null;
+    /**
+     * Means to privately reach the Promoter, exactly one of them must be the preferred one.\
+     * Never made public.
+     */
+    contacts?: Array<PromoterContactJsonld> | null;
+    /**
+     * The version of the promoter terms accepted. Sending it counts as accepting that version.
+     */
+    termsVersion?: string | null;
+    /**
+     * When was the current `termsVersion` accepted.
+     */
+    readonly termsAcceptedAt?: string | null;
+    /**
+     * The file name of the bank certificate as it was uploaded, if there is one.
+     */
+    readonly bankCertificateName?: string | null;
+    /**
+     * When was the bank certificate uploaded, if there is one.
+     */
+    readonly bankCertificateUploadedAt?: string | null;
+};
+
+export type PromoterContact = {
+    /**
+     * The means of contact.
+     */
+    type: 'email' | 'phone' | 'text' | null;
+    /**
+     * The email address, phone number or free-form text to reach the Promoter.
+     */
+    value: string | null;
+    /**
+     * Is this the contact that the Promoter prefers to be reached at?
+     */
+    preferred?: boolean;
+};
+
+export type PromoterContactBinary = {
+    /**
+     * The means of contact.
+     */
+    type: 'email' | 'phone' | 'text' | null;
+    /**
+     * The email address, phone number or free-form text to reach the Promoter.
+     */
+    value: string | null;
+    /**
+     * Is this the contact that the Promoter prefers to be reached at?
+     */
+    preferred?: boolean;
+};
+
+export type PromoterContactCsv = {
+    /**
+     * The means of contact.
+     */
+    type: 'email' | 'phone' | 'text' | null;
+    /**
+     * The email address, phone number or free-form text to reach the Promoter.
+     */
+    value: string | null;
+    /**
+     * Is this the contact that the Promoter prefers to be reached at?
+     */
+    preferred?: boolean;
+};
+
+export type PromoterContactJsonld = {
+    /**
+     * The means of contact.
+     */
+    type: 'email' | 'phone' | 'text' | null;
+    /**
+     * The email address, phone number or free-form text to reach the Promoter.
+     */
+    value: string | null;
+    /**
+     * Is this the contact that the Promoter prefers to be reached at?
+     */
+    preferred?: boolean;
 };
 
 export type Territory = {
@@ -8492,6 +8745,162 @@ export type ApiProjectUpdatesIdPatchResponses = {
 };
 
 export type ApiProjectUpdatesIdPatchResponse = ApiProjectUpdatesIdPatchResponses[keyof ApiProjectUpdatesIdPatchResponses];
+
+export type ApiUsersIdpromoterGetData = {
+    body?: never;
+    path: {
+        /**
+         * User identifier
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v4/users/{id}/promoter';
+};
+
+export type ApiUsersIdpromoterGetErrors = {
+    /**
+     * Forbidden
+     */
+    403: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiUsersIdpromoterGetError = ApiUsersIdpromoterGetErrors[keyof ApiUsersIdpromoterGetErrors];
+
+export type ApiUsersIdpromoterGetResponses = {
+    /**
+     * Promoter resource
+     */
+    200: Promoter;
+};
+
+export type ApiUsersIdpromoterGetResponse = ApiUsersIdpromoterGetResponses[keyof ApiUsersIdpromoterGetResponses];
+
+export type ApiUsersIdpromoterPatchData = {
+    /**
+     * The updated Promoter resource
+     */
+    body: PromoterJsonMergePatch;
+    path: {
+        /**
+         * User identifier
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v4/users/{id}/promoter';
+};
+
+export type ApiUsersIdpromoterPatchErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Forbidden
+     */
+    403: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiUsersIdpromoterPatchError = ApiUsersIdpromoterPatchErrors[keyof ApiUsersIdpromoterPatchErrors];
+
+export type ApiUsersIdpromoterPatchResponses = {
+    /**
+     * Promoter resource updated
+     */
+    200: Promoter;
+};
+
+export type ApiUsersIdpromoterPatchResponse = ApiUsersIdpromoterPatchResponses[keyof ApiUsersIdpromoterPatchResponses];
+
+export type ApiUsersIdpromotercertificateGetData = {
+    body?: never;
+    path: {
+        /**
+         * User identifier
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v4/users/{id}/promoter/certificate';
+};
+
+export type ApiUsersIdpromotercertificateGetErrors = {
+    /**
+     * Forbidden
+     */
+    403: ErrorJsonld;
+    /**
+     * Not found
+     */
+    404: ErrorJsonld;
+};
+
+export type ApiUsersIdpromotercertificateGetError = ApiUsersIdpromotercertificateGetErrors[keyof ApiUsersIdpromotercertificateGetErrors];
+
+export type ApiUsersIdpromotercertificateGetResponses = {
+    /**
+     * The bank certificate file, as it was uploaded
+     */
+    200: Blob | File;
+};
+
+export type ApiUsersIdpromotercertificateGetResponse = ApiUsersIdpromotercertificateGetResponses[keyof ApiUsersIdpromotercertificateGetResponses];
+
+export type ApiUsersIdpromotercertificatePostData = {
+    /**
+     * PDF, JPG or PNG document proving the ownership of the bank account. Up to 10 MiB. Replaces the previous one.
+     */
+    body: {
+        file: Blob | File;
+    };
+    path: {
+        /**
+         * User identifier
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/v4/users/{id}/promoter/certificate';
+};
+
+export type ApiUsersIdpromotercertificatePostErrors = {
+    /**
+     * Invalid input
+     */
+    400: ErrorJsonld;
+    /**
+     * Forbidden
+     */
+    403: ErrorJsonld;
+    /**
+     * An error occurred
+     */
+    422: ConstraintViolationJsonld;
+};
+
+export type ApiUsersIdpromotercertificatePostError = ApiUsersIdpromotercertificatePostErrors[keyof ApiUsersIdpromotercertificatePostErrors];
+
+export type ApiUsersIdpromotercertificatePostResponses = {
+    /**
+     * Promoter resource created
+     */
+    201: Promoter;
+};
+
+export type ApiUsersIdpromotercertificatePostResponse = ApiUsersIdpromotercertificatePostResponses[keyof ApiUsersIdpromotercertificatePostResponses];
 
 export type ApiThemesGetCollectionData = {
     body?: never;

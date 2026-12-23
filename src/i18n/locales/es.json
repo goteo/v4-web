@@ -1098,6 +1098,8 @@
           "taxId": "Indica el NIF del impulsor",
           "taxIdHelper": "Solo lo verá el impulsor. Esta información no será pública, solo se usará para formalizar los acuerdos y condiciones del proyecto.",
           "taxIdPlaceholder": "Indica el CIF",
+          "taxIdCountry": "País emisor del documento",
+          "taxIdCountryHelper": "País que emitió la identificación fiscal del impulsor",
           "location": "Lugar de actividad",
           "locationHelper": "Indica cuál es el ámbito geográfico de actuación del impulsor o grupo impulsor.",
           "territory": "Territorio de actuación",
@@ -1130,7 +1132,15 @@
             "bankCertificate": "Certificado de titularidad de cuenta",
             "bankCertificateHelper": "Adjunta el documento que acredita la titularidad de la cuenta bancaria.",
             "bankCertificateAriaLabel": "Subir certificado de titularidad",
+            "bankCertificateUploadedAt": "Certificado subido el {{ date }}",
+            "bankCertificateDownload": "Descargar certificado",
+            "bankCertificateReplace": "Si subes otro archivo, sustituirá al actual.",
+            "bankCertificateInvalid": "El archivo no es válido. Sube un PDF, JPG o PNG de 10 MB como máximo.",
+            "bankCertificateLoadFailed": "No se pudo comprobar si ya hay un certificado subido. Recarga la página para volver a intentarlo.",
             "ibanInvalid": "El formato del IBAN no es válido"
+          },
+          "validation": {
+            "emailInvalid": "El email introducido no es válido"
           },
           "continue": "Siguiente paso",
           "locationPlaceholder": "Ej: Calle Gran Vía 28, Madrid"

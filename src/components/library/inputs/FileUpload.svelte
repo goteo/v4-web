@@ -16,6 +16,7 @@
         files = $bindable<UploadedObject[]>([]),
         multiple = true,
         onUpload,
+        upload = uploadImage,
         ariaLabel = "Upload files",
         placeholder,
         error,
@@ -29,6 +30,11 @@
         files?: UploadedObject[];
         multiple?: boolean;
         onUpload?: (file: UploadedObject) => void;
+        /**
+         * Sends the file to its storage. The default one makes it PUBLIC: files with private
+         * data need their own.
+         */
+        upload?: typeof uploadImage;
         ariaLabel?: string;
         placeholder?: string;
         error?: string;
@@ -99,7 +105,7 @@
         uploading = new Map(uploading).set(file.name, 0);
 
         try {
-            const { url, key } = await uploadImage(file, {
+            const { url, key } = await upload(file, {
                 onBytesProgress: (loaded, total) => {
                     uploading = new Map(uploading).set(
                         file.name,
@@ -167,7 +173,8 @@
         deleting = new Set(deleting).add(id);
 
         const file = files.find((f: UploadedObject) => f.id === id);
-        if (file?.key) {
+        // Files sent elsewhere are not in the public bucket
+        if (file?.key && upload === uploadImage) {
             try {
                 await fetch("/api/upload/delete", {
                     method: "POST",
