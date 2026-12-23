@@ -4470,6 +4470,10 @@ export type User = {
      */
     avatar?: string;
     /**
+     * URL to the banner image of this User.
+     */
+    banner?: string | null;
+    /**
      * Is this User for an individual acting on their own or a group of individuals?
      */
     type?: 'individual' | 'organization';
@@ -4582,6 +4586,10 @@ export type UserUserUpdationDtoJsonMergePatch = {
      */
     avatar?: string;
     /**
+     * URL to the banner image of this User. Send `null` to remove it.
+     */
+    banner?: string | null;
+    /**
      * Is this User for an individual acting on their own or a group of individuals?
      */
     type?: 'individual' | 'organization';
@@ -4646,6 +4654,10 @@ export type UserCsv = {
      * URL to the avatar image of this User.
      */
     avatar?: string;
+    /**
+     * URL to the banner image of this User.
+     */
+    banner?: string | null;
     /**
      * Is this User for an individual acting on their own or a group of individuals?
      */
@@ -4739,6 +4751,10 @@ export type UserJsonld = HydraItemBaseSchema & {
      * URL to the avatar image of this User.
      */
     avatar?: string;
+    /**
+     * URL to the banner image of this User.
+     */
+    banner?: string | null;
     /**
      * Is this User for an individual acting on their own or a group of individuals?
      */

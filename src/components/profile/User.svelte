@@ -69,6 +69,9 @@
 <div class="flex w-full flex-col items-center">
     <!-- Hero: cover + avatar + action buttons -->
     <div class="bg-secondary relative h-100 w-full">
+        {#if user.banner}
+            <img src={user.banner} alt="" class="absolute inset-0 size-full object-cover" />
+        {/if}
         <!--
             Mobile: icon-only, one on each side of the avatar (w-72 = avatar + both buttons).
             Desktop: full buttons in the bottom-right corner of the cover.

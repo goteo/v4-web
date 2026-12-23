@@ -44,6 +44,7 @@
     // Only the fields edited since the last save travel in the payload
     const { form, changed, commit } = trackChanges<ProfileForm>({
         avatar: initialUser.avatar || undefined,
+        banner: initialUser.banner || undefined,
         description: initialUser.description ?? "",
         links: toSocialLinks((initialUser.links ?? []).flatMap((link) => link.url ?? [])),
     });
@@ -58,17 +59,16 @@
     let formError = $state("");
 
     /**
-     * Nothing in this form is sensitive, so all of it can be kept.
+     * Nothing in this form is sensitive, so all of it can be kept. Images are saved on upload.
      */
     const { restored } = useFormDraft("manage-public-profile", () => ({
-        avatar: form.avatar,
         description: form.description,
         links: form.links,
         displayName,
     }));
 
     if (restored) {
-        restoreFields(form, restored, ["avatar", "description"]);
+        restoreFields(form, restored, ["description"]);
 
         displayName = restored.displayName ?? initialDisplayName;
 
@@ -149,6 +149,42 @@
         showSuccess = true;
     }
 
+    /**
+     * Images are saved as soon as they are uploaded, apart from the rest of the form.
+     */
+    async function saveImage(field: "avatar" | "banner", url: string) {
+        const previous = form[field];
+
+        form[field] = url;
+        showSuccess = false;
+        showError = false;
+        isSubmitting = true;
+
+        // Only `field` is in `changed`, so the action ignores the other values: send empty ones
+        // so links still being typed in the form cannot fail its validation
+        const { error } = await actions.updatePublicProfile({
+            form: {
+                avatar: form.avatar,
+                banner: form.banner,
+                description: "",
+                links: toSocialLinks([]),
+            },
+            changed: [field],
+        });
+
+        isSubmitting = false;
+
+        if (error) {
+            form[field] = previous;
+            formError = error.message;
+            showError = true;
+            return;
+        }
+
+        commit([field]);
+        showSuccess = true;
+    }
+
     function getSocialError(network: SocialNetwork): string {
         return getValidationMessage("links", network);
     }
@@ -169,7 +205,9 @@
 
 <form class="flex flex-col gap-6" onsubmit={handleSubmit} novalidate>
     <ProfileIdentityRow
-        bind:avatar={form.avatar}
+        avatar={form.avatar}
+        banner={form.banner}
+        onUpload={saveImage}
         bind:description={form.description}
         {displayName}
         type={user.type!}

@@ -1,7 +1,8 @@
 <!--
     ImageUploadModal Component
 
-    Modal wrapper around FileUpload. Used to pick the project cover image.
+    Modal wrapper around FileUpload. Picks one image by default (a new one replaces the previous);
+    pass `multiple` to pick several.
     Files are uploaded as soon as they are dropped/selected; "Continue" only
     hands the already uploaded objects back to the caller and closes the modal.
 -->
@@ -54,10 +55,19 @@
     >
         <div class="flex flex-col gap-4">
             <Title level={2} variant="subsection" class="text-content">
-                {$t("domain.imageUploadModal.title")}
+                {$t(
+                    multiple
+                        ? "domain.imageUploadModal.title"
+                        : "domain.imageUploadModal.titleSingle",
+                )}
             </Title>
             <p class="text-content text-base font-normal">
-                {$t("domain.imageUploadModal.description", { size: recommendedSize })}
+                {$t(
+                    multiple
+                        ? "domain.imageUploadModal.description"
+                        : "domain.imageUploadModal.descriptionSingle",
+                    { size: recommendedSize },
+                )}
             </p>
         </div>
 
@@ -66,7 +76,11 @@
                 bind:files
                 {accept}
                 {multiple}
-                placeholder={$t("domain.imageUploadModal.dropzone")}
+                placeholder={$t(
+                    multiple
+                        ? "domain.imageUploadModal.dropzone"
+                        : "domain.imageUploadModal.dropzoneSingle",
+                )}
                 dropzoneClass="h-80"
             />
 
