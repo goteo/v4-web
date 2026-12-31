@@ -461,7 +461,7 @@
                 {$t("pages.project.create.categories.subtitle")}
             </p>
             <CategorySelect
-                max={2}
+                max={1}
                 options={categories}
                 bind:selectedIds={selectedCategoryIds}
                 onChange={handleCategories}
