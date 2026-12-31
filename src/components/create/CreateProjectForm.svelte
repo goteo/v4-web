@@ -41,7 +41,9 @@
 
     let { categories, themes }: { categories: Category[]; themes: Theme[] } = $props();
 
-    let form: Partial<ApiProjectsPostData["body"]> = $state({
+    let form: Partial<Omit<ApiProjectsPostData["body"], "categories">> & {
+        categories?: string[];
+    } = $state({
         title: "",
         subtitle: "",
         categories: [],
