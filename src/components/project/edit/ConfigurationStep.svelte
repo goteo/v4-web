@@ -3,7 +3,6 @@
 
     First step of the project setup wizard.
     Handles:
-    - Campaign content languages
     - Categories (up to 2)
     - Campaign release date
     - Funding rounds (1 or 2)
@@ -12,7 +11,6 @@
     - Funding rounds defaults to 1
 -->
 <script lang="ts">
-    import LanguageSelector from "./LanguageSelector.svelte";
     import RoundSelector from "./RoundSelector.svelte";
     import CategorySelect from "../../../components/library/inputs/CategorySelect.svelte";
     import DateInput from "../../../components/library/inputs/DateInput.svelte";
@@ -21,6 +19,7 @@
     import { apiCategoriesGetCollection } from "../../../openapi/client";
     import { client } from "../../../openapi/client/client.gen";
     import { apiCategoriesIdOrSlugGetUrl } from "../../../openapi/client/operation-paths.gen";
+    import { CAMPAIGN_MIN_REV_DAYS, CAMPAIGN_MIN_START_DATE } from "../../../utils/dates";
     import { extractId } from "../../../utils/extractId";
     import { toCollectionItems } from "../../../utils/hydra";
     import Button from "../../library/buttons/Button.svelte";
@@ -45,10 +44,6 @@
         if (onContinue) {
             onContinue();
         }
-    }
-
-    function handleLanguagesChange(languages: string[]) {
-        draft.setLanguages(languages);
     }
 
     let allCategories = $derived.by(async () => {
@@ -87,17 +82,6 @@
         return !["in_draft", "in_campaign_review.to_change"].includes($draft.latest.status!);
     });
 
-    const releaseMinimum = $derived.by(() => {
-        if (releaseDisabled) {
-            return;
-        }
-
-        const dateMin = new Date();
-        dateMin.setDate(dateMin.getDate() + 14);
-
-        return dateMin;
-    });
-
     /**
      * Handle release date change
      */
@@ -124,25 +108,6 @@
         <p class="text-content text-base font-normal">
             {$t("pages.project.edit.configuration.subtitle")}
         </p>
-    </div>
-
-    <!-- Languages Section -->
-    <div class="space-y-4">
-        <div class="space-y-4">
-            <Title level={2} variant="subsection">
-                {$t("pages.project.edit.configuration.languages.title")}
-            </Title>
-            <p class="text-content text-base font-normal">
-                {$t("pages.project.edit.configuration.languages.description")}
-            </p>
-        </div>
-        <div class="max-w-167">
-            <LanguageSelector
-                languages={$draft.languages}
-                current={$draft.lang}
-                onChange={handleLanguagesChange}
-            />
-        </div>
     </div>
 
     <!-- Categories Section -->
@@ -178,7 +143,9 @@
                 {#if releaseDisabled}
                     {$t("pages.project.edit.configuration.release.passed")}
                 {:else}
-                    {$t("pages.project.edit.configuration.release.subtitle")}
+                    {$t("pages.project.edit.configuration.release.subtitle", {
+                        days: CAMPAIGN_MIN_REV_DAYS,
+                    })}
                 {/if}
             </p>
         </div>
@@ -186,7 +153,7 @@
             name="release"
             class="max-w-167"
             bind:value={release}
-            min={releaseMinimum}
+            min={CAMPAIGN_MIN_START_DATE}
             disabled={releaseDisabled}
             onInput={handleReleaseChange}
         />

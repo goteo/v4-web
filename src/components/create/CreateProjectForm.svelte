@@ -2,6 +2,7 @@
     import { twJoin } from "tailwind-merge";
 
     import { locale, t } from "../../i18n/store";
+    import { AuthErrorType, createAuthError } from "../../openapi/api";
     import {
         type Category,
         type ApiProjectsPostData,
@@ -12,7 +13,13 @@
         apiThemesIdOrSlugGetUrl,
     } from "../../openapi/client";
     import { client } from "../../openapi/client/client.gen";
-    import { CAMPAIGN_MAX_END_DATE, CAMPAIGN_MIN_START_DATE, formatDate } from "../../utils/dates";
+    import { clearFormDraft } from "../../stores/formDraftsStore";
+    import {
+        CAMPAIGN_MAX_END_DATE,
+        CAMPAIGN_MIN_REV_DAYS,
+        CAMPAIGN_MIN_START_DATE,
+        formatDate,
+    } from "../../utils/dates";
     import { useFormDraft, restoreFields } from "../../utils/forms/useFormDraft.svelte";
     import { getValidationParams } from "../../utils/validation";
     import {
@@ -53,8 +60,10 @@
     });
 
     let validation: Partial<Record<keyof typeof form, z.core.$ZodIssue[]>> = $state({});
+    let apiErrors: Partial<Record<keyof typeof form, string>> = $state({});
     let submitState = $state<ActionableState>("actionable");
     let showError = $state(false);
+    let errorMessage = $state("");
     let selectedCategories = $state<Category[]>([]);
     let selectedThemes = $state<Theme[]>([]);
 
@@ -79,15 +88,19 @@
     /**
      * Nothing sensitive goes into this form, so everything it holds can be kept.
      */
-    const { restored } = useFormDraft("create-project", () => ({
-        title: form.title ?? "",
-        subtitle: form.subtitle ?? "",
-        categoryIds: selectedCategoryIds,
-        themeIds: selectedThemeIds,
-        territory: form.territory,
-        territoryQuery,
-        release: form.calendar?.release,
-    }));
+    const { restored } = useFormDraft(
+        "create-project",
+        () => ({
+            title: form.title ?? "",
+            subtitle: form.subtitle ?? "",
+            categoryIds: selectedCategoryIds,
+            themeIds: selectedThemeIds,
+            territory: form.territory,
+            territoryQuery,
+            release: form.calendar?.release,
+        }),
+        { persistOnChange: true },
+    );
 
     if (restored) {
         restoreFields(form, restored, ["title", "subtitle", "territory"]);
@@ -97,6 +110,9 @@
 
         selectedCategoryIds = categoryIds;
         selectedThemeIds = themeIds;
+
+        selectedCategories = categoriesByIds(categoryIds);
+        selectedThemes = themesByIds(themeIds);
 
         form.categories = categoriesIri(categoryIds);
         form.themes = themesIri(themeIds);
@@ -115,7 +131,7 @@
     }
 
     function hasError(field: keyof typeof form) {
-        return (validation[field]?.length ?? 0) > 0;
+        return (validation[field]?.length ?? 0) > 0 || !!apiErrors[field];
     }
 
     /**
@@ -158,11 +174,16 @@
         const issue = validation[field]?.[0];
 
         if (!issue) {
-            return "";
+            return apiErrors[field] ?? "";
         }
 
         if (issue.code === "custom") {
-            return $t(issue.message, issue.params);
+            const params = Object.entries(issue.params ?? {}).map(([key, value]) => [
+                key,
+                value instanceof Date ? formatDate(value, $locale) : value,
+            ]);
+
+            return $t(issue.message, Object.fromEntries(params));
         }
 
         if (issue.code === "invalid_format" && field === "title") {
@@ -203,20 +224,22 @@
         return items.map(({ id }) => client.buildUrl({ url, path: { idOrSlug: String(id) } }));
     }
 
+    function categoriesByIds(ids: string[]): Category[] {
+        return categories.filter((category) => category.id && ids.includes(category.id));
+    }
+
+    function themesByIds(ids: string[]): Theme[] {
+        return themes.filter((theme) => theme.id && ids.includes(theme.id));
+    }
+
     /** IRIs of the categories with those identifiers. */
     function categoriesIri(ids: string[]): string[] {
-        return toIris(
-            categories.filter((category) => category.id && ids.includes(category.id)),
-            apiCategoriesIdOrSlugGetUrl,
-        );
+        return toIris(categoriesByIds(ids), apiCategoriesIdOrSlugGetUrl);
     }
 
     /** IRIs of the themes with those identifiers. */
     function themesIri(ids: string[]): string[] {
-        return toIris(
-            themes.filter((theme) => theme.id && ids.includes(theme.id)),
-            apiThemesIdOrSlugGetUrl,
-        );
+        return toIris(themesByIds(ids), apiThemesIdOrSlugGetUrl);
     }
 
     function handleCategories(categories: Category[]) {
@@ -245,14 +268,27 @@
         validation["calendar"] = result.error?.issues ?? [];
     }
 
+    function fieldForViolation(propertyPath: string): keyof typeof form | undefined {
+        if (propertyPath === "title" || propertyPath === "subtitle") {
+            return propertyPath;
+        }
+        if (propertyPath.startsWith("categories")) return "categories";
+        if (propertyPath.startsWith("themes")) return "themes";
+        if (propertyPath.startsWith("territory")) return "territory";
+        if (propertyPath.startsWith("calendar")) return "calendar";
+        return undefined;
+    }
+
     /**
      * Places API constraint violations under their fields, anything unrecognized goes to a toast.
      */
     function handleViolations(violations: { propertyPath?: string; message?: string }[]) {
-        let unhandled = violations.length === 0;
+        let unhandledMessage = "";
 
-        for (const { propertyPath, message = "" } of violations) {
-            if (propertyPath === "title" && /already in use/i.test(message)) {
+        for (const { propertyPath = "", message = "" } of violations) {
+            const field = fieldForViolation(propertyPath);
+
+            if (field === "title" && /already in use/i.test(message)) {
                 validation.title = [
                     {
                         code: "custom",
@@ -261,17 +297,58 @@
                         input: form.title,
                     },
                 ];
-            } else {
-                unhandled = true;
+            } else if (field) {
+                apiErrors[field] = message || $t("system.validation.requiredFields");
+            } else if (!unhandledMessage) {
+                unhandledMessage = message;
             }
         }
 
-        showError = unhandled;
+        if (unhandledMessage) {
+            errorMessage = unhandledMessage;
+            showError = true;
+        }
+    }
+
+    function handleApiError(error: unknown) {
+        if (error && typeof error === "object" && "violations" in error) {
+            const violations = (
+                error as { violations?: { propertyPath?: string; message?: string }[] }
+            ).violations;
+            handleViolations(violations ?? []);
+
+            if (!showError && !Object.values(apiErrors).some(Boolean) && !hasError("title")) {
+                errorMessage = $t("system.error.unknown");
+                showError = true;
+            }
+
+            return;
+        }
+
+        if (error && typeof error === "object") {
+            const apiError = error as {
+                status?: number | null;
+                title?: string | null;
+                detail?: string | null;
+            };
+
+            if (apiError.status === 401 || apiError.status === 403) {
+                errorMessage = $t("system.error.unauthorized");
+            } else {
+                errorMessage = apiError.detail || apiError.title || $t("system.error.unknown");
+            }
+        } else {
+            errorMessage = $t("system.error.unknown");
+        }
+
+        showError = true;
     }
 
     async function submit() {
         validation = {};
+        apiErrors = {};
         showError = false;
+        errorMessage = "";
 
         const result = zCreateProjectForm.safeParse(form);
 
@@ -301,28 +378,39 @@
             throw new Error("Invalid project form");
         }
 
-        const { data: project, error } = await apiProjectsPost({
-            baseUrl: "/api/relay",
-            headers: { "Content-Language": $locale },
-            // @ts-expect-error form is declared as Partial, but at this point has been validated
-            body: form,
-        });
+        let response;
+        try {
+            response = await apiProjectsPost({
+                baseUrl: "/api/relay",
+                headers: { "Content-Language": $locale },
+                // @ts-expect-error form is declared as Partial, but at this point has been validated
+                body: form,
+            });
+        } catch (err) {
+            const authError = createAuthError(err);
+            errorMessage = $t(
+                authError.type === AuthErrorType.NETWORK_ERROR
+                    ? "errors.api.networkError"
+                    : "errors.api.serverError",
+            );
+            showError = true;
+            throw err;
+        }
+
+        const { data: project, error } = response;
 
         if (error) {
-            if ("violations" in error) {
-                handleViolations(error.violations ?? []);
+            handleApiError(error);
 
-                if (hasError("title")) {
-                    focusFirstInvalidField();
-                }
-            } else {
-                showError = true;
+            if (Object.values(apiErrors).some((message) => message)) {
+                focusFirstInvalidField();
             }
 
             // Lets the button go back to actionable so the user can retry
             throw new Error("Project creation failed", { cause: error });
         }
 
+        clearFormDraft("create-project");
         window.location.href = `/project/${project.id}/edit`;
     }
 </script>
@@ -388,10 +476,11 @@
                 {$t("pages.project.create.themes.subtitle")}
             </p>
             <CategorySelect
-                max={1}
+                max={2}
                 options={themes}
                 bind:selectedIds={selectedThemeIds}
                 onChange={handleThemes}
+                error={getValidationMessage("themes")}
             />
         </div>
         <div class="flex flex-col gap-4" bind:this={territorySection}>
@@ -413,7 +502,7 @@
                 {$t("pages.project.create.release.title")}
             </Title>
             <p class="text-black transition-all duration-300 ease-in-out">
-                {$t("pages.project.create.release.subtitle")}
+                {$t("pages.project.create.release.subtitle", { days: CAMPAIGN_MIN_REV_DAYS })}
             </p>
             <DateInput
                 min={CAMPAIGN_MIN_START_DATE}
@@ -430,7 +519,7 @@
         </ActionableButton>
     </form>
     <Toast floating variant="error" bind:showToast={showError}>
-        {$t("system.error.unknown")}
+        {errorMessage || $t("system.error.unknown")}
     </Toast>
     <div class="mb-20 ml-auto">
         <BaseCard
