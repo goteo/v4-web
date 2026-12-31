@@ -3,7 +3,7 @@
 
     First step of the project setup wizard.
     Handles:
-    - Categories (up to 2)
+    - Categories (1 only)
     - Campaign release date
     - Funding rounds (1 or 2)
 
@@ -123,7 +123,7 @@
                     </p>
                 </div>
                 <CategorySelect
-                    max={2}
+                    max={1}
                     {options}
                     bind:selectedIds={categories}
                     onChange={handleCategoryChange}

@@ -1696,8 +1696,8 @@ export const zMatchCallJsonMergePatch = z.object({
 export const zProjectProjectCreationDto = z.object({
     title: z.string().min(3).regex(/^(.*[a-zA-Z]{1,}.*)$/),
     subtitle: z.string(),
-    categories: z.array(z.string()).min(1).max(2),
-    themes: z.array(z.string()).max(1).optional(),
+    categories: z.tuple([z.string()]),
+    themes: z.array(z.string()).max(2).optional(),
     territory: zTerritory,
     calendar: zProjectCalendar,
     status: z.enum([
@@ -1730,8 +1730,8 @@ export const zProjectProjectUpdationDtoJsonMergePatch = z.object({
     title: z.string().min(3).regex(/^(.*[a-zA-Z]{1,}.*)$/).optional(),
     subtitle: z.string().optional(),
     cover: z.url().optional(),
-    categories: z.array(z.string()).min(1).max(2).optional(),
-    themes: z.array(z.string()).max(1).optional(),
+    categories: z.tuple([z.string()]).optional(),
+    themes: z.array(z.string()).max(2).optional(),
     territory: zTerritory.optional(),
     descBrief: z.string().min(20).optional(),
     descAbout: z.string().min(20).optional(),
